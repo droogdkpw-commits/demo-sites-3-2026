@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Байкал Сервис — транспортная компания | Грузоперевозки по России</title>
+<meta name="description" content="Байкал Сервис — транспортная компания в Москве: FTL, LTL, рефрижераторы, межгород, экспедирование и ответственное хранение. Расчёт рейса за минуту, подача от 4 часов, диспетчер 24/7.">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f2ee;--panel:#fff;--ink:#15171a;--muted:#6b7075;--accent:#d9480f;--accent2:#1c7ed6;--line:rgba(21,23,26,.12);--d:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--b);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{display:block;max-width:100%}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 40px}
+/* ============ CURSOR ============ */
+.cur,.cur-ring{position:fixed;top:0;left:0;z-index:9000;pointer-events:none;display:none;will-change:transform}
+@media (hover:hover) and (pointer:fine){.cur,.cur-ring{display:block}}
+.cur{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--accent)}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(217,72,15,.5);border-radius:50%;transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s}
+.cur-ring.on{width:66px;height:66px;margin:-33px 0 0 -33px;background:rgba(217,72,15,.07);border-color:rgba(217,72,15,.85)}
+/* ============ PRELOADER ============ */
+.pre{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:var(--bg);transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.pre-in{text-align:center;padding:0 20px}
+.pre-logo{font-family:var(--d);font-size:clamp(44px,8vw,88px);line-height:.9;letter-spacing:.04em;text-transform:uppercase}
+.pre-logo span{color:var(--accent)}
+.pre-sub{font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.pre-bar{width:min(300px,64vw);height:2px;background:var(--line);margin:30px auto 0;overflow:hidden}
+.pre-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.pre-num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:12px}
+.pre-out{transform:translateY(-101%)}
+/* ============ HEADER ============ */
+.hdr{position:fixed;inset:0 0 auto;z-index:120;transition:background .4s,box-shadow .4s}
+.hdr.sc{background:rgba(244,242,238,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.hdr-in{display:flex;align-items:center;gap:26px;height:86px;transition:height .4s}
+.hdr.sc .hdr-in{height:70px}
+.logo{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.logo svg{width:30px;height:30px;color:var(--accent);flex:0 0 auto}
+.logo b{font-family:var(--d);font-size:22px;font-weight:400;line-height:1;letter-spacing:.07em;text-transform:uppercase}
+.logo small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{position:relative;font-size:13px;padding:6px 0;color:#2a2d31}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav a:hover::after{width:100%}
+.hdr-tel{font-family:var(--d);font-size:19px;letter-spacing:.04em;white-space:nowrap;margin-left:6px}
+.hdr-tel:hover{color:var(--accent)}
+.hdr-right{display:flex;align-items:center;gap:18px;flex:0 0 auto}
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;position:relative;overflow:hidden;transition:color .3s;text-align:center}
+.btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:0}
+.btn:hover::before{transform:none}
+.btn span,.btn svg{position:relative;z-index:1}
+.btn svg{width:14px;height:14px;transition:transform .35s}
+.btn:hover svg{transform:translateX(4px)}
+.btn-sm{height:44px;padding:0 18px;font-size:10px}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost::before{background:var(--ink)}
+.btn-ghost:hover{color:#fff}
+.btn-ghost svg{color:var(--accent)}
+.btn-block{width:100%}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);position:relative;flex:0 0 auto}
+.burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:top .3s,transform .3s}
+.burger span:first-child{top:17px}
+.burger span:last-child{top:26px}
+body.menu .burger span:first-child{top:21px;transform:rotate(45deg)}
+body.menu .burger span:last-child{top:21px;transform:rotate(-45deg)}
+/* ============ MOBILE MENU ============ */
+.mmenu{position:fixed;inset:0;z-index:110;background:var(--ink);color:#f4f2ee;padding:110px 30px 36px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1);pointer-events:none}
+body.menu .mmenu{clip-path:inset(0 0 0 0);pointer-events:auto}
+.mmenu nav{display:flex;flex-direction:column;gap:4px}
+.mmenu nav a{font-family:var(--d);font-size:min(10vw,46px);line-height:1.12;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid rgba(244,242,238,.1);padding:8px 0;display:flex;justify-content:space-between;align-items:center;color:#f4f2ee}
+.mmenu nav a i{font-family:var(--mono);font-size:10px;font-style:normal;letter-spacing:.16em;color:var(--accent)}
+.mmenu nav a:active{color:var(--accent)}
+.mmenu-foot{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(244,242,238,.55);display:flex;flex-direction:column;gap:8px;text-transform:uppercase}
+.mmenu-foot a{color:#f4f2ee;font-size:11px}
+.mmenu-foot a.acc{color:var(--accent)}
+/* ============ HERO ============ */
+.hero{position:relative;padding:140px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / 6) 100%;opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent 92%);mask-image:linear-gradient(#000,transparent 92%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-meta{display:flex;justify-content:space-between;align-items:center;gap:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:16px;flex-wrap:wrap}
+.hero-meta i{font-style:normal;color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.hero-meta i::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2.2s infinite}
+.hero-title{font-family:var(--d);font-weight:400;font-size:clamp(60px,13.2vw,196px);line-height:.84;letter-spacing:.005em;text-transform:uppercase;margin-top:26px}
+.hero-title .ln{display:block;overflow:hidden;padding-bottom:.03em}
+.hero-title .ln>span{display:block}
+.hero-title em{font-style:normal;color:var(--accent)}
+.hero-foot{display:grid;grid-template-columns:1fr 460px;gap:60px;align-items:start;margin-top:34px;padding-bottom:64px;border-top:1px solid var(--line);padding-top:34px}
+.hero-lead{max-width:470px;font-size:16.5px;line-height:1.72;color:var(--muted)}
+.hero-lead b{color:var(--ink);font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px;border-top:1px solid var(--line);padding-top:24px}
+.hero-num b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(27px,2.7vw,40px);line-height:1;letter-spacing:.02em;white-space:nowrap}
+.hero-num small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:7px;line-height:1.5}
+/* BOARD */
+.board{background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 70px -50px rgba(21,23,26,.55);position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,rgba(217,72,15,.16),transparent);transform:translateY(-100%);animation:scan 5s linear infinite;pointer-events:none}
+.board-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;background:var(--ink);color:#f4f2ee;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase}
+.board-live{display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+.board-live i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 1.6s infinite}
+.board-row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:12px 18px;border-bottom:1px solid var(--line);transition:background .3s}
+.board-row:hover{background:#faf8f4}
+.board-row .rt{font-size:13.5px;font-weight:500;color:var(--ink)}
+.board-row .rt i{font-style:normal;color:var(--accent);padding:0 4px}
+.board-row .rm{grid-column:1;font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.board-row .st{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;padding:4px 7px;border:1px solid;white-space:nowrap}
+.st.way{color:var(--accent2);border-color:rgba(28,126,214,.35);background:rgba(28,126,214,.07)}
+.st.load{color:var(--accent);border-color:rgba(217,72,15,.32);background:rgba(217,72,15,.06)}
+.st.free{color:var(--muted);border-color:var(--line)}
+.board-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.board-foot a{color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:1px;display:inline-flex;align-items:center;gap:7px}
+.board-foot a:hover{color:var(--accent)}
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);color:#f4f2ee;overflow:hidden;padding:13px 0;position:relative;z-index:1}
+.tk-track{display:flex;width:max-content;animation:tk 38s linear infinite}
+.tk-track span{display:inline-flex;align-items:center;gap:22px;padding:0 22px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;white-space:nowrap;color:rgba(244,242,238,.85)}
+.tk-track span::after{content:"";width:4px;height:4px;background:var(--accent);border-radius:50%}
+.tk-track b{font-weight:400;color:var(--accent)}
+/* ============ SECTION SHELL ============ */
+.sec{padding:112px 0;position:relative;overflow:hidden}
+.sec-label{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.sec-label::before{content:"";width:8px;height:8px;background:var(--accent);flex:0 0 auto}
+.sec-title{font-family:var(--d);font-weight:400;font-size:clamp(40px,5.5vw,78px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;margin-top:18px;max-width:900px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:52px;position:relative;z-index:1}
+.sec-meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.9;white-space:nowrap}
+.sec-meta b{color:var(--accent);font-weight:400;display:block;font-size:11px}
+.ghost{position:absolute;right:30px;top:24px;font-family:var(--d);font-size:min(22vw,260px);line-height:.7;color:rgba(21,23,26,.04);pointer-events:none;user-select:none;z-index:0}
+/* ============ SERVICES ============ */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc-card{padding:30px 26px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);position:relative;display:flex;flex-direction:column;transition:background .4s}
+.svc-card::before{content:"";position:absolute;top:0;left:0;height:2px;width:0;background:var(--accent);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.svc-card:hover::before{width:100%}
+.svc-card:hover{background:#fffdfb}
+.svc-num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
+.svc-card h3{font-family:var(--d);font-weight:400;font-size:27px;line-height:1.02;text-transform:uppercase;letter-spacing:.02em;margin-top:24px;max-width:280px}
+.svc-card p{font-size:14px;line-height:1.62;color:var(--muted);margin-top:12px;flex:1}
+.svc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.svc-price{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink)}
+.svc-arr{width:30px;height:30px;border:1px solid var(--line);display:grid;place-items:center;transition:background .35s,border-color .35s,transform .35s}
+.svc-arr svg{width:12px;height:12px;color:var(--ink);transition:color .35s}
+.svc-card:hover .svc-arr{background:var(--accent);border-color:var(--accent);transform:rotate(-45deg)}
+.svc-card:hover .svc-arr svg{color:#fff}
+/* ============ CALC ============ */
+.calc-sec{background:var(--ink);color:#f4f2ee;pose:relative}
+.calc-sec::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(244,242,238,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,242,238,.035) 1px,transparent 1px);background-size:calc(100% / 6) 100%,100% 120px}
+.calc-sec .sec-label{color:rgba(244,242,238,.5)}
+.calc-sec .sec-meta{color:rgba(244,242,238,.42)}
+.calc-sec .sec-meta b{color:var(--accent)}
+.calc-lead{max-width:560px;color:rgba(244,242,238,.6);font-size:15.5px;margin-top:18px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;position:relative;z-index:1}
+.field{margin-bottom:24px}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,238,.5);margin-bottom:10px}
+.field-top b{font-family:var(--d);font-weight:400;font-size:22px;letter-spacing:.04em;color:#f4f2ee}
+.sel{appearance:none;-webkit-appearance:none;width:100%;height:54px;background:rgba(255,255,255,.045);border:1px solid rgba(244,242,238,.18);color:#f4f2ee;padding:0 44px 0 16px;font-family:var(--b);font-size:15px;cursor:pointer;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d9480f' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;transition:border-color .3s,background-color .3s}
+.sel:hover{border-color:rgba(244,242,238,.35)}
+.sel:focus{outline:none;border-color:var(--accent);background-color:rgba(255,255,255,.07)}
+.sel option{background:#15171a;color:#f4f2ee}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--accent) 0 var(--p,50%),rgba(244,242,238,.2) var(--p,50%) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;background:var(--accent);border:3px solid var(--ink);box-shadow:0 0 0 1px var(--accent);transition:transform .2s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:2px;background:rgba(244,242,238,.2)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--accent);border:3px solid var(--ink);border-radius:0}
+.rng-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:rgba(244,242,238,.34);margin-top:2px}
+.result{border:1px solid rgba(244,242,238,.18);background:rgba(255,255,255,.035);padding:32px;position:relative;overflow:hidden}
+.result::before{content:"";position:absolute;top:0;left:0;width:64px;height:2px;background:var(--accent)}
+.result-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,242,238,.48)}
+.total{display:flex;align-items:baseline;gap:10px;font-family:var(--d);font-weight:400;font-size:clamp(54px,6.2vw,88px);line-height:.95;letter-spacing:.01em;margin-top:12px}
+.total small{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:rgba(244,242,238,.5);text-transform:uppercase}
+.breakdown{margin-top:24px;padding-top:18px;border-top:1px solid rgba(244,242,238,.14);display:grid;gap:9px;font-family:var(--mono);font-size:10.5px;line-height:1.5;letter-spacing:.04em;color:rgba(244,242,238,.5)}
+.bd-row{display:flex;justify-content:space-between;gap:18px;align-items:baseline}
+.bd-row b{font-weight:400;color:#f4f2ee;text-align:right}
+.bd-row.acc b{color:var(--accent)}
+.calc-note{margin-top:20px;padding-left:14px;border-left:2px solid var(--accent);font-size:12px;line-height:1.65;color:rgba(244,242,238,.45)}
+.result .btn{margin-top:24px}
+.result .btn-ghost{color:#f4f2ee;border-color:rgba(244,242,238,.28)}
+/* ============ TRUST ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:32px 24px 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:flex;align-items:baseline;font-family:var(--d);font-weight:400;font-size:clamp(50px,6.2vw,90px);line-height:.85;letter-spacing:.01em}
+.stat b i{font-style:normal;font-size:.52em;color:var(--accent);margin-left:2px}
+.stat span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.trust-extra{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px}
+.trust-copy p{font-size:16px;line-height:1.78;color:#3a3e42;max-width:520px}
+.trust-copy p+p{margin-top:16px;color:var(--muted);font-size:15px}
+.guar{border-top:1px solid var(--line)}
+.guar li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.guar li i{font-family:var(--mono);font-size:9px;font-style:normal;letter-spacing:.1em;color:var(--accent);flex:0 0 auto}
+.guar li b{font-weight:500}
+/* ============ PROCESS ============ */
+.proc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{position:relative;padding:30px 24px 34px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step::before{content:"";position:absolute;top:-6px;left:24px;width:10px;height:10px;background:var(--bg);border:2px solid var(--accent);transform:rotate(45deg)}
+.step-n{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--accent)}
+.step h3{font-family:var(--d);font-weight:400;font-size:24px;line-height:1.04;text-transform:uppercase;letter-spacing:.02em;margin-top:34px}
+.step p{font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:12px}
+/* ============ REVIEWS ============ */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{background:var(--panel);border:1px solid var(--line);padding:28px 26px 24px;display:flex;flex-direction:column;min-height:270px;transition:transform .4s,box-shadow .4s}
+.rev:hover{transform:translateY(-4px);box-shadow:0 26px 50px -40px rgba(21,23,26,.5)}
+.rev-q{font-family:var(--d);font-size:42px;line-height:.5;color:var(--accent)}
+.rev-stars{font-size:10px;letter-spacing:3px;color:var(--accent);margin-top:18px}
+.rev p{font-size:14.5px;line-height:1.72;margin-top:12px;color:#2f3337;flex:1}
+.rev-who{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.rev-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-family:var(--d);font-size:17px;color:#fff;flex:0 0 auto}
+.rev-who b{display:block;font-size:13px;font-weight:500;line-height:1.3}
+.rev-who span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+/* ============ CONTACTS ============ */
+.cont-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--panel);position:relative;z-index:1}
+.cont-left{padding:38px 36px 34px}
+.cont-rows{border-top:1px solid var(--line)}
+.cont-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cont-row>span{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);flex:0 0 auto}
+.cont-row a,.cont-row b{font-family:var(--d);font-weight:400;font-size:25px;letter-spacing:.03em;line-height:1.1;text-align:right}
+.cont-row a:hover{color:var(--accent)}
+.cont-row a.mail{font-size:19px;letter-spacing:.02em;text-transform:lowercase}
+.form{margin-top:28px;display:grid;gap:12px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inp{width:100%;height:52px;border:1px solid var(--line);background:var(--bg);padding:0 15px;font-family:var(--b);font-size:14.5px;color:var(--ink);transition:border-color .3s,background .3s}
+textarea.inp{height:92px;padding:13px 15px;resize:vertical;line-height:1.55}
+.inp::placeholder{color:#9a9fa4}
+.inp:focus{outline:none;border-color:var(--accent);background:#fff}
+.inp.bad{border-color:#c92a2a;background:#fff6f6}
+.form-note{font-size:11px;line-height:1.55;color:var(--muted);min-height:16px}
+.form-note.warn{color:#c92a2a}
+.form-note.ok{color:#1f7a4d}
+/* MAP */
+.map-panel{background:var(--ink);color:#f4f2ee;display:flex;flex-direction:column;min-height:520px;position:relative;overflow:hidden}
+.map-top,.map-foot{display:flex;justify-content:space-between;gap:14px;padding:14px 18px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,242,238,.55);border-bottom:1px solid rgba(244,242,238,.12)}
+.map-foot{border-bottom:0;border-top:1px solid rgba(244,242,238,.12);color:rgba(244,242,238,.42)}
+.map-body{flex:1;position:relative;min-height:380px}
+.map-body svg{width:100%;height:100%;position:absolute;inset:0}
+.map-body text{fill:#f4f2ee;font-family:var(--mono);font-size:11px;letter-spacing:2px;opacity:.62}
+.map-body text.mo{fill:#d9480f;opacity:1;font-size:13px}
+.map-body .pulse{animation:mpulse 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.map-hud{position:absolute;left:18px;bottom:16px;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:rgba(244,242,238,.35);text-transform:uppercase}
+/* ============ FOOTER ============ */
+.ftr{background:var(--ink);color:#f4f2ee;padding:64px 0 22px;position:relative;overflow:hidden}
+.ftr-top{display:grid;grid-template-columns:1.5fr .7fr .9fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(244,242,238,.12)}
+.ftr-brand>span{font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.ftr-brand b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(42px,6.6vw,82px);line-height:.86;letter-spacing:.03em;text-transform:uppercase;margin-top:12px}
+.ftr-brand p{font-size:13.5px;line-height:1.7;color:rgba(244,242,238,.55);max-width:330px;margin-top:16px}
+.ftr h4{font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,242,238,.42);margin-bottom:16px}
+.ftr-col a,.ftr-col b{display:block;font-size:13.5px;line-height:1.9;color:rgba(244,242,238,.8);font-weight:400}
+.ftr-col a:hover{color:var(--accent)}
+.ftr-col .tel{font-family:var(--d);font-size:24px;letter-spacing:.04em;line-height:1.2}
+.ftr-bot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-top:20px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(244,242,238,.4)}
+.ftr-bot .credit a{color:var(--accent);border-bottom:1px solid rgba(217,72,15,.5);padding-bottom:1px}
+.ftr-bot .credit a:hover{color:#fff;border-color:#fff}
+.ftr-bot a.top{color:rgba(244,242,238,.65)}
+.ftr-bot a.top:hover{color:var(--accent)}
+/* ============ ANIM INITIAL STATES ============ */
+.anim .hero-title .ln>span{transform:translateY(112%)}
+.anim [data-reveal]{opacity:0;transform:translateY(26px)}
+.anim #routePath{stroke-dasharray:1000;stroke-dashoffset:1000}
+/* ============ KEYFRAMES ============ */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes tk{to{transform:translateX(-50%)}}
+@keyframes scan{0%{transform:translateY(-100%)}55%,100%{transform:translateY(700%)}}
+@keyframes mpulse{0%{transform:scale(.4);opacity:.9}80%,100%{transform:scale(2.4);opacity:0}}
+/* ============ RESPONSIVE ============ */
+@media (max-width:1180px){
+.hero-foot{grid-template-columns:1fr;gap:36px}
+.board{max-width:640px;width:100%}
+.svc-grid{grid-template-columns:repeat(2,1fr)}
+.calc-grid{grid-template-columns:1fr;gap:38px}
+.cont-grid{grid-template-columns:1fr}
+.map-panel{min-height:440px}
+.trust-extra{gap:40px}
+}
+@media (max-width:980px){
+.nav{display:none}
+.burger{display:block}
+.hdr-in{gap:18px}
+.sec{padding:88px 0}
+.stats{grid-template-columns:repeat(2,1fr)}
+.stat:nth-child(2){border-right:0}
+.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+.proc{grid-template-columns:repeat(2,1fr)}
+.step:nth-child(2){border-right:0}
+.step:nth-child(1),.step:nth-child(2){border-bottom:1px solid var(--line)}
+.rev-grid{grid-template-columns:1fr;gap:16px}
+.rev{min-height:0}
+.trust-extra{grid-template-columns:1fr;gap:28px}
+.sec-head{flex-direction:column;align-items:flex-start;gap:18px}
+.sec-meta{text-align:left}
+.ftr-top{grid-template-columns:1fr 1fr;gap:36px}
+.ftr-brand{grid-column:1 / -1}
+}
+@media (max-width:768px){
+.wrap{padding:0 22px}
+.hero{padding-top:112px}
+.hero-meta{font-size:8.5px;letter-spacing:.14em;gap:8px 14px}
+.hero-title{font-size:clamp(52px,16.4vw,96px)}
+.hero-foot{padding-top:26px;padding-bottom:46px;margin-top:26px}
+.hero-nums{grid-template-columns:repeat(2,1fr);gap:16px 14px;margin-top:34px}
+.hero-lead{font-size:15.5px}
+.hero-cta .btn{flex:1 1 auto;height:48px;font-size:10px;padding:0 18px}
+.sec{padding:72px 0}
+.sec-title{font-size:clamp(36px,9.5vw,58px)}
+.svc-grid{grid-template-columns:1fr}
+.svc-card{padding:26px 22px 20px}
+.svc-card h3{font-size:25px;max-width:none}
+.svc-card p{min-height:0}
+.hdr-tel{display:none}
+.hdr-right .btn{display:none}
+.hdr-in{height:72px}
+.hdr.sc .hdr-in{height:64px}
+.logo b{font-size:19px}
+.logo small{font-size:7px}
+.stats{grid-template-columns:1fr 1fr}
+.stat{padding:26px 18px 22px}
+.stat b{font-size:clamp(46px,13vw,66px)}
+.proc{grid-template-columns:1fr}
+.step{border-right:0;border-bottom:1px solid var(--line);padding:26px 4px 28px 0}
+.step:last-child{border-bottom:0}
+.step::before{left:0}
+.step h3{margin-top:24px;font-size:23px}
+.calc-sec .sec-head{margin-bottom:34px}
+.field-top b{font-size:20px}
+.result{padding:26px 20px}
+.total{font-size:clamp(48px,13vw,64px)}
+.breakdown{font-size:9.5px}
+.cont-left{padding:26px 20px}
+.cont-row{flex-direction:column;align-items:flex-start;gap:4px}
+.cont-row a,.cont-row b{text-align:left;font-size:22px}
+.cont-row a.mail{font-size:16.5px;word-break:break-word}
+.form-row{grid-template-columns:1fr}
+.map-panel{min-height:360px}
+.map-body{min-height:300px}
+.ftr{padding:52px 0 20px}
+.ftr-top{grid-template-columns:1fr;gap:30px;padding-bottom:34px}
+.ftr-bot{flex-direction:column;align-items:flex-start;gap:12px}
+.ghost{display:none}
+.tk-track span{font-size:9px;padding:0 16px;gap:16px}
+}
+@media (max-width:420px){
+.hero-title{font-size:15vw;letter-spacing:0}
+.hero-meta i{display:none}
+.hero-meta{justify-content:flex-start}
+.board-top{font-size:8.5px;padding:11px 14px}
+.board-row{padding:11px 14px}
+.board-row .rt{font-size:12.5px}
+.board-row .st{font-size:8px}
+.svc-card h3{font-size:23px}
+.cont-left{padding:22px 16px}
+.sec-title{font-size:11vw}
+}
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+.cur,.cur-ring{display:none!important}
+.anim .hero-title .ln>span{transform:none!important}
+.anim [data-reveal]{opacity:1!important;transform:none!important}
+.anim #routePath{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+.board::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- custom cursor -->
+<div class="cur" id="curDot" aria-hidden="true"></div>
+<div class="cur-ring" id="curRing" aria-hidden="true"></div>
+
+<!-- preloader -->
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <div class="pre-logo">БАЙКАЛ <span>СЕРВИС</span></div>
+    <div class="pre-sub">Транспортная компания · Москва</div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-num">ЗАГРУЗКА <span id="preNum">0</span>%</div>
+  </div>
+</div>
+<noscript><style>.pre{display:none}</style></noscript>
+
+<!-- header -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="Байкал Сервис — на главную">
+      <svg viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <path d="M2 24h11M2 15h17M2 6h26" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17" cy="15" r="2.6" fill="currentColor"/><circle cx="26" cy="6" r="2.6" fill="currentColor"/>
+      </svg>
+      <span><b>Байкал Сервис</b><small>транспортная компания</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#trust">Компания</a>
+      <a href="#process">Процесс</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="hdr-tel" href="tel:+74959950809">+7 (495) 995-08-09</a>
+      <a class="btn btn-sm" href="#calc"><span>Расчёт рейса</span></a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mmenu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <nav aria-label="Мобильная навигация">
+    <a href="#services">Услуги <i>01</i></a>
+    <a href="#calc">Калькулятор <i>02</i></a>
+    <a href="#trust">Компания <i>03</i></a>
+    <a href="#process">Процесс <i>04</i></a>
+    <a href="#reviews">Отзывы <i>05</i></a>
+    <a href="#contacts">Контакты <i>06</i></a>
+  </nav>
+  <div class="mmenu-foot">
+    <a class="acc" href="tel:+74959950809">+7 (495) 995-08-09</a>
+    <a href="mailto:consultant@baikalsr.ru">consultant@baikalsr.ru</a>
+    <span>Москва · диспетчерская 24/7</span>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-meta">
+      <span>Транспортная компания · Москва</span>
+      <span><i>Диспетчерская на связи 24/7</i></span>
+      <span>Рейсы по России · ежедневно</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="ln"><span>Груз идёт</span></span>
+      <span class="ln"><span>по <em>расписанию</em></span></span>
+    </h1>
+    <div class="hero-foot">
+      <div>
+        <p class="hero-lead">Полные фуры, сборные партии и рефрижераторы из Москвы по всей России. <b>Считаем стоимость за минуту</b>, подбираем машину за час, везём с GPS-трекингом и закрывающими документами.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#calc"><span>Рассчитать рейс</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="btn btn-ghost" href="tel:+74959950809"><span>Позвонить диспетчеру</span></a>
+        </div>
+        <div class="hero-nums">
+          <div class="hero-num"><b data-count="4" data-suffix=" ч">4 ч</b><small>подача после заявки</small></div>
+          <div class="hero-num"><b data-count="42" data-suffix=" ₽">42 ₽</b><small>за километр маршрута</small></div>
+          <div class="hero-num"><b>−25…+25 °C</b><small>режим рефрижераторов</small></div>
+          <div class="hero-num"><b data-count="3000" data-suffix=" км">3 000 км</b><small>плечо доставки</small></div>
+        </div>
+      </div>
+      <aside class="board" aria-label="Табло рейсов">
+        <div class="board-top"><span>Табло рейсов</span><span class="board-live"><i></i>онлайн · <span id="boardTime">12:40</span></span></div>
+        <div class="board-row"><span class="rt">Москва <i>→</i> Казань</span><span class="st way">В рейсе</span><span class="rm">FTL · 820 км · 12 ч</span></div>
+        <div class="board-row"><span class="rt">Москва <i>→</i> Екатеринбург</span><span class="st load">Погрузка</span><span class="rm">LTL · 1 780 км · 26 ч</span></div>
+        <div class="board-row"><span class="rt">Москва <i>→</i> Новосибирск</span><span class="st free">Свободно</span><span class="rm">Реф · 3 200 км · 46 ч</span></div>
+        <div class="board-row"><span class="rt">Москва <i>→</i> Нижний Новгород</span><span class="st way">В рейсе</span><span class="rm">FTL · 410 км · 7 ч</span></div>
+        <div class="board-foot"><span>Ближайшая подача</span><a href="#calc">оставить заявку <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="tk-track" id="tkTrack">
+    <span>Москва → Казань <b>820 км</b></span><span>Москва → Екатеринбург <b>1 780 км</b></span><span>Москва → Новосибирск <b>3 200 км</b></span><span>Москва → Иркутск <b>5 100 км</b></span><span>FTL · LTL · рефы <b>24/7</b></span><span>Подача от <b>4 часов</b></span>
+    <span>Москва → Казань <b>820 км</b></span><span>Москва → Екатеринбург <b>1 780 км</b></span><span>Москва → Новосибирск <b>3 200 км</b></span><span>Москва → Иркутск <b>5 100 км</b></span><span>FTL · LTL · рефы <b>24/7</b></span><span>Подача от <b>4 часов</b></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="ghost" aria-hidden="true">01</div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">01 / Услуги</span>
+        <h2 class="sec-title">Шесть форматов доставки</h2>
+      </div>
+      <div class="sec-meta"><b>Договор · заявка · трекинг</b>Каждый рейс закреплён<br>за менеджером</div>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card" data-reveal>
+        <span class="svc-num">01</span>
+        <h3>FTL — отдельная машина</h3>
+        <p>Полная загрузка, контроль маршрута 24/7. Машина едет только с вашим грузом.</p>
+        <div class="svc-foot"><span class="svc-price">от 45 000 ₽</span><span class="svc-arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+      </article>
+      <article class="svc-card" data-reveal>
+        <span class="svc-num">02</span>
+        <h3>LTL — сборные грузы</h3>
+        <p>Экономия на частичной загрузке, консолидация. Собираем партии на ближайший рейс.</p>
+        <div class="svc-foot"><span class="svc-price">от 18 000 ₽</span><span class="svc-arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+      </article>
+      <article class="svc-card" data-reveal>
+        <span class="svc-num">03</span>
+        <h3>Рефрижераторные перевозки</h3>
+        <p>Температурный режим от −25 до +25 °C. Датчики и отчёт по прибытии.</p>
+        <div class="svc-foot"><span class="svc-price">от 65 000 ₽</span><span class="svc-arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+      </article>
+      <article class="svc-card" data-reveal>
+        <span class="svc-num">04</span>
+        <h3>Межгород</h3>
+        <p>Москва и регионы, ежедневные выезды. Свои водители на постоянных плечах.</p>
+        <div class="svc-foot"><span class="svc-price">от 25 000 ₽</span><span class="svc-arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+      </article>
+      <article class="svc-card" data-reveal>
+        <span class="svc-num">05</span>
+        <h3>Экспедирование</h3>
+        <p>Документы, погрузка, сопровождение, страхование. Берём бумаги на себя.</p>
+        <div class="svc-foot"><span class="svc-price">от 8 000 ₽</span><span class="svc-arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+      </article>
+      <article class="svc-card" data-reveal>
+        <span class="svc-num">06</span>
+        <h3>Ответственное хранение</h3>
+        <p>Склад, учёт, комплектация заказов. Отгрузка по вашему графику.</p>
+        <div class="svc-foot"><span class="svc-price">от 12 000 ₽/мес</span><span class="svc-arr"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7"/></svg></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec calc-sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">02 / Калькулятор</span>
+        <h2 class="sec-title">Соберите рейс за минуту</h2>
+        <p class="calc-lead">Двигайте ползунки — цифры пересчитываются мгновенно. Это предварительная стоимость: финальную смету диспетчер подтверждает после уточнения характера груза.</p>
+      </div>
+      <div class="sec-meta"><b>Ставка фиксируется</b>в договоре до погрузки</div>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-controls">
+        <div class="field">
+          <div class="field-top"><label for="cType">Тип перевозки</label></div>
+          <select class="sel" id="cType" aria-label="Тип перевозки">
+            <option value="45000" selected>FTL — отдельная машина</option>
+            <option value="18000">LTL — сборный груз</option>
+            <option value="65000">Рефрижератор</option>
+            <option value="25000">Межгород</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="cKm">Расстояние, км</label><b id="cKmOut">500 км</b></div>
+          <input type="range" id="cKm" min="10" max="3000" step="10" value="500" aria-label="Расстояние в километрах">
+          <div class="rng-scale"><span>10 км</span><span>3 000 км</span></div>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="cW">Вес груза, т</label><b id="cWOut">5 т</b></div>
+          <input type="range" id="cW" min="0.5" max="20" step="0.5" value="5" aria-label="Вес груза в тоннах">
+          <div class="rng-scale"><span>0,5 т</span><span>20 т</span></div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <div class="field-top"><label for="cUrg">Срочность</label></div>
+          <select class="sel" id="cUrg" aria-label="Срочность">
+            <option value="1" selected>Стандарт — по графику</option>
+            <option value="1.25">Срочно — приоритетный выезд</option>
+          </select>
+        </div>
+      </div>
+      <div class="result">
+        <div class="result-lbl">Предварительная стоимость</div>
+        <div class="total"><span id="calcTotal">64 950</span><small>₽</small></div>
+        <div class="breakdown">
+          <div class="bd-row"><span>База тарифа</span><b id="bdType">FTL — 45 000 ₽</b></div>
+          <div class="bd-row"><span>Маршрут</span><b id="bdKm">500 км × 42 ₽</b></div>
+          <div class="bd-row"><span>Подача</span><b>от 4 часов</b></div>
+          <div class="bd-row acc"><span>Ориентир по смете</span><b id="bdTotal">64 950 ₽</b></div>
+        </div>
+        <p class="calc-note">Расчёт не включает погрузо-разгрузочные работы и хранение. Точную ставку диспетчер называет после уточнения габаритов, класса груза и адресов.</p>
+        <button class="btn btn-ghost btn-block" type="button" id="calcSend"><span>Отправить расчёт в работу</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="sec" id="trust">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">03 / Доверие</span>
+        <h2 class="sec-title">Цифры без красивых слов</h2>
+      </div>
+      <div class="sec-meta"><b>Москва · регионы РФ</b>работаем по договору</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="10">10</span></b><span>лет на рынке</span></div>
+      <div class="stat"><b><span data-count="1500">1500</span></b><span>машин в парке</span></div>
+      <div class="stat"><b><span data-count="98.7" data-dec="1">98,7</span><i>%</i></b><span>рейсов в срок</span></div>
+      <div class="stat"><b><span data-count="24">24</span><i>/7</i></b><span>диспетчер на связи</span></div>
+    </div>
+    <div class="trust-extra">
+      <div class="trust-copy" data-reveal>
+        <p>Работаем с производством, дистрибуцией и ритейлом — там, где опоздание стоит дороже самой перевозки. Ставка фиксируется в договоре до погрузки, а не «уточняется» по дороге.</p>
+        <p>Каждый рейс закреплён за менеджером: он знает ваш груз, помнит историю отгрузок и отвечает на звонок, а не на тикет в очереди. GPS-трекинг и статусы — в мессенджере, без лишних уточнений.</p>
+      </div>
+      <ul class="guar">
+        <li data-reveal><i>01</i><b>Договор и страхование груза</b></li>
+        <li data-reveal><i>02</i><b>GPS-трекинг на всём маршруте</b></li>
+        <li data-reveal><i>03</i><b>Закрывающие документы за 1 день</b></li>
+        <li data-reveal><i>04</i><b>Персональный менеджер на связи</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="process" style="background:var(--panel);border-top:1px solid var(--line)">
+  <div class="ghost" aria-hidden="true">04</div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">04 / Процесс</span>
+        <h2 class="sec-title">От заявки до подписи</h2>
+      </div>
+      <div class="sec-meta"><b>4 шага</b>без скрытых этапов</div>
+    </div>
+    <div class="proc">
+      <div class="step" data-reveal><span class="step-n">01</span><h3>Заявка и расчёт</h3><p>Оставляете заявку или звоните — за 15 минут считаем стоимость и уточняем детали груза.</p></div>
+      <div class="step" data-reveal><span class="step-n">02</span><h3>Подбор транспорта</h3><p>Подбираем машину под вес, габариты и тип груза. Согласовываем время подачи и маршрут.</p></div>
+      <div class="step" data-reveal><span class="step-n">03</span><h3>Перевозка с трекингом</h3><p>Ведём рейс с GPS-трекингом, диспетчер на связи 24/7, статусы приходят в мессенджер.</p></div>
+      <div class="step" data-reveal><span class="step-n">04</span><h3>Выгрузка и документы</h3><p>Выгружаем, передаём закрывающие документы и отвечаем на вопросы после рейса.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">05 / Отзывы</span>
+        <h2 class="sec-title">Что говорят те, кто уже с нами</h2>
+      </div>
+      <div class="sec-meta"><b>Проверенные рейсы</b>реальные маршруты</div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev" data-reveal>
+        <div class="rev-q">“</div>
+        <div class="rev-stars">★★★★★</div>
+        <p>Отгружали сборный груз на Новосибирск — 12 паллет, сроки под открытие магазина. Диспетчер сам предложил консолидацию, вышло дешевле на четверть.</p>
+        <div class="rev-who"><span class="rev-av">М</span><span><b>Марина</b><span>сеть магазинов</span></span></div>
+      </article>
+      <article class="rev" data-reveal>
+        <div class="rev-q">“</div>
+        <div class="rev-stars">★★★★★</div>
+        <p>Реф на 800 км с молочной продукцией. Температурный режим держали, водитель на связи, документы прислали в тот же вечер.</p>
+        <div class="rev-who"><span class="rev-av">С</span><span><b>Сергей</b><span>дистрибуция продуктов</span></span></div>
+      </article>
+      <article class="rev" data-reveal>
+        <div class="rev-q">“</div>
+        <div class="rev-stars">★★★★★</div>
+        <p>Три фуры под переезд склада за один день, погрузка строго по графику. Ни одной позиции не потеряли, накладные закрыли без вопросов.</p>
+        <div class="rev-who"><span class="rev-av">Д</span><span><b>Дмитрий</b><span>операционный директор</span></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="sec" id="contacts" style="background:var(--panel);border-top:1px solid var(--line)">
+  <div class="ghost" aria-hidden="true">06</div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-label">06 / Контакты</span>
+        <h2 class="sec-title">Диспетчерская на связи</h2>
+      </div>
+      <div class="sec-meta"><b>Ответ — в течение 15 минут</b>заявки принимаем круглосуточно</div>
+    </div>
+    <div class="cont-grid">
+      <div class="cont-left">
+        <div class="cont-rows">
+          <div class="cont-row"><span>Телефон</span><a href="tel:+74959950809">+7 (495) 995-08-09</a></div>
+          <div class="cont-row"><span>Почта</span><a class="mail" href="mailto:consultant@baikalsr.ru">consultant@baikalsr.ru</a></div>
+          <div class="cont-row"><span>Офис</span><b>Москва</b></div>
+          <div class="cont-row"><span>График</span><b>Круглосуточно</b></div>
+        </div>
+        <form class="form" id="callForm" novalidate>
+          <div class="form-row">
+            <input class="inp" id="fName" type="text" name="name" placeholder="Как вас зовут" autocomplete="name" aria-label="Ваше имя">
+            <input class="inp" id="fPhone" type="tel" name="phone" placeholder="Телефон" autocomplete="tel" aria-label="Телефон">
+          </div>
+          <textarea class="inp" id="fMsg" name="msg" placeholder="Что везём: маршрут, вес, тип груза" aria-label="Описание груза"></textarea>
+          <div class="form-note" id="fNote">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</div>
+          <button class="btn btn-block" type="submit"><span>Отправить заявку</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        </form>
+      </div>
+      <div class="map-panel" role="img" aria-label="Стилизованная схема маршрутов из Москвы: Казань, Екатеринбург, Новосибирск, Иркутск">
+        <div class="map-top"><span>Маршрутная схема</span><span>5 направлений</span></div>
+        <div class="map-body">
+          <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <pattern id="mgrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(244,242,238,.07)" stroke-width="1"/></pattern>
+              <linearGradient id="mroute" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d9480f"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+            </defs>
+            <rect width="600" height="520" fill="url(#mgrid)"/>
+            <circle cx="120" cy="410" r="150" fill="none" stroke="rgba(244,242,238,.07)"/>
+            <circle cx="120" cy="410" r="250" fill="none" stroke="rgba(244,242,238,.045)"/>
+            <circle cx="120" cy="410" r="350" fill="none" stroke="rgba(244,242,238,.03)"/>
+            <path id="routePath" d="M120 410 C170 372 200 344 244 318 C296 292 330 262 372 232 C412 204 448 170 480 140 C510 112 534 94 556 74" fill="none" stroke="url(#mroute)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M120 410 C152 432 182 450 216 466" fill="none" stroke="rgba(244,242,238,.25)" stroke-width="1.3" stroke-dasharray="4 7"/>
+            <g><circle cx="120" cy="410" r="6" fill="#d9480f"/><circle cx="120" cy="410" r="14" fill="none" stroke="rgba(217,72,15,.5)" class="pulse"/><text class="mo" x="120" y="442" text-anchor="middle">МОСКВА</text></g>
+            <g><circle cx="244" cy="318" r="4.5" fill="#f4f2ee"/><text x="244" y="300" text-anchor="middle">КАЗАНЬ</text></g>
+            <g><circle cx="372" cy="232" r="4.5" fill="#f4f2ee"/><text x="372" y="214" text-anchor="middle">ЕКАТЕРИНБУРГ</text></g>
+            <g><circle cx="480" cy="140" r="4.5" fill="#f4f2ee"/><text x="480" y="122" text-anchor="middle">НОВОСИБИРСК</text></g>
+            <g><circle cx="556" cy="74" r="4.5" fill="#1c7ed6"/><text x="586" y="54" text-anchor="end">ИРКУТСК</text></g>
+            <text x="216" y="486" fill="rgba(244,242,238,.4)">ВОРОНЕЖ</text>
+          </svg>
+          <div class="map-hud">Рейс 0412 · трекинг активен</div>
+        </div>
+        <div class="map-foot"><span>Плечо доставки — 3 000 км</span><span>GPS · 24/7</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="ftr-brand">
+        <span>Транспортная компания · Москва</span>
+        <b>Байкал<br>Сервис</b>
+        <p>FTL, LTL, рефрижераторы, межгород, экспедирование и ответственное хранение. Работаем по договору, везём с трекингом.</p>
+      </div>
+      <div class="ftr-col">
+        <h4>Навигация</h4>
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#trust">Компания</a>
+        <a href="#process">Процесс</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <div class="ftr-col">
+        <h4>Связаться</h4>
+        <a class="tel" href="tel:+74959950809">+7 (495) 995-08-09</a>
+        <a href="mailto:consultant@baikalsr.ru">consultant@baikalsr.ru</a>
+        <b>Москва · диспетчерская 24/7</b>
+      </div>
+    </div>
+    <div class="ftr-bot">
+      <span>© <span id="yr">2026</span> Байкал Сервис</span>
+      <span class="credit">Дизайн и разработка — <a href="https://droogdkpw-commits.github.io/my-portfolio/" target="_blank" rel="noopener noreferrer">DROOG.DIGITAL</a></span>
+      <a class="top" href="#top" id="ftrTop">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var doc = document;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function $(s, c) { return (c || doc).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
+
+  /* ---------- preloader ---------- */
+  var pre = $('#pre'), bar = $('#preBar'), num = $('#preNum');
+  var pct = 0, donePre = false, preTimer;
+  function hidePre() {
+    if (donePre) return;
+    donePre = true;
+    clearInterval(preTimer);
+    if (pre) {
+      pre.classList.add('pre-out');
+      setTimeout(function () { if (pre.parentNode) pre.parentNode.removeChild(pre); }, 950);
+    }
+    boot();
+  }
+  if (pre) {
+    preTimer = setInterval(function () {
+      pct = Math.min(100, pct + 8 + Math.random() * 15);
+      if (bar) bar.style.width = pct + '%';
+      if (num) num.textContent = Math.round(pct);
+      if (pct >= 100) setTimeout(hidePre, 280);
+    }, 75);
+    setTimeout(hidePre, 3400);
+  }
+
+  /* ---------- boot ---------- */
+  var booted = false;
+  function boot() {
+    if (booted) return;
+    booted = true;
+    initHeader();
+    initMenu();
+    initCursor();
+    initCalc();
+    initForm();
+    var bt = $('#boardTime');
+    if (bt) { var d = new Date(); bt.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+    if (window.gsap && !reduce) { doc.documentElement.classList.add('anim'); initMotion(); }
+  }
+  if (!pre) boot();
+
+  /* ---------- header ---------- */
+  function initHeader() {
+    var hdr = $('#hdr');
+    function onScroll() {
+      if (!hdr) return;
+      hdr.classList.toggle('sc', window.scrollY > 24);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    var yr = $('#yr');
+    if (yr) yr.textContent = new Date().getFullYear();
+    var top = $('#ftrTop');
+    if (top) top.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- mobile menu ---------- */
+  function initMenu() {
+    var burger = $('#burger'), mm = $('#mmenu');
+    if (!burger) return;
+    function set(open) {
+      doc.body.classList.toggle('menu', open);
+      doc.body.classList.toggle('locked', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      if (mm) mm.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+    burger.addEventListener('click', function () { set(!doc.body.classList.contains('menu')); });
+    if (mm) $$('a', mm).forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 980) set(false); });
+  }
+
+  /* ---------- cursor ---------- */
+  function initCursor() {
+    if (!fine || reduce) return;
+    var dot = $('#curDot'), ring = $('#curRing');
+    if (!dot || !ring) return;
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2, rx = mx, ry = my;
+    window.addEventListener('mousemove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    }, { passive: true });
+    (function loop() {
+      rx += (mx - rx) * 0.16;
+      ry += (my - ry) * 0.16;
+      ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+    var sel = 'a,button,select,input,textarea,.svc-card,.board-row,.rev,.stat';
+    doc.addEventListener('mouseover', function (e) {
+      if (e.target.closest && e.target.closest(sel)) ring.classList.add('on');
+    });
+    doc.addEventListener('mouseout', function (e) {
+      if (e.target.closest && e.target.closest(sel)) ring.classList.remove('on');
+    });
+  }
+
+  /* ---------- calculator ---------- */
+  function initCalc() {
+    var typeSel = $('#cType'), kmInp = $('#cKm'), wInp = $('#cW'), urgSel = $('#cUrg'),
+        out = $('#calcTotal'), kmOut = $('#cKmOut'), wOut = $('#cWOut'),
+        bdType = $('#bdType'), bdKm = $('#bdKm'), bdTotal = $('#bdTotal'),
+        send = $('#calcSend'), msg = $('#fMsg');
+    if (!typeSel || !kmInp || !wInp || !urgSel || !out) return;
+    var nf = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+    function money(n) { return nf.format(Math.round(n)) + ' ₽'; }
+    function fill(el) {
+      var min = parseFloat(el.min), max = parseFloat(el.max), v = parseFloat(el.value);
+      el.style.setProperty('--p', ((v - min) / (max - min)) * 100 + '%');
+    }
+    function labels() {
+      if (kmOut) kmOut.textContent = nf.format(parseInt(kmInp.value, 10)) + ' км';
+      if (wOut) wOut.textContent = String(wInp.value).replace('.', ',') + ' т';
+    }
+    function recalc() {
+      var base = parseFloat(typeSel.value), km = parseFloat(kmInp.value),
+          w = parseFloat(wInp.value), urg = parseFloat(urgSel.value);
+      var coef = 0.7 + w / 20;
+      var route = km * 42 * coef * urg;
+      var total = base + route;
+      out.textContent = nf.format(Math.round(total));
+      if (bdTotal) bdTotal.textContent = money(total);
+      if (bdType) bdType.textContent = typeSel.options[typeSel.selectedIndex].text.split(' — ')[0] + ' — ' + money(base);
+      if (bdKm) bdKm.textContent = nf.format(km) + ' км × 42 ₽ × ' + coef.toFixed(2).replace('.', ',') + ' × ' + urg.toFixed(2).replace('.', ',');
+      labels(); fill(kmInp); fill(wInp);
+    }
+    [typeSel, kmInp, wInp, urgSel].forEach(function (el) {
+      el.addEventListener('input', recalc);
+      el.addEventListener('change', recalc);
+    });
+    recalc();
+    if (send && msg) send.addEventListener('click', function () {
+      var typeName = typeSel.options[typeSel.selectedIndex].text.split(' — ')[0];
+      var urgName = urgSel.options[urgSel.selectedIndex].text.toLowerCase();
+      msg.value = 'Рейс: ' + typeName + ', ' + kmInp.value + ' км, ' + String(wInp.value).replace('.', ',') + ' т, ' + urgName + '. Предварительно: ' + out.textContent + ' ₽.';
+      var c = $('#contacts');
+      if (c) c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(function () { var n = $('#fName'); if (n) n.focus({ preventScroll: true }); }, 750);
+    });
+  }
+
+  /* ---------- form ---------- */
+  function initForm() {
+    var f = $('#callForm'), note = $('#fNote');
+    if (!f) return;
+    var name = $('#fName'), phone = $('#fPhone');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      if (name && name.value.trim().length < 2) { name.classList.add('bad'); ok = false; }
+      else if (name) name.classList.remove('bad');
+      if (phone && phone.value.replace(/\D/g, '').length < 10) { phone.classList.add('bad'); ok = false; }
+      else if (phone) phone.classList.remove('bad');
+      if (!ok) {
+        if (note) { note.classList.add('warn'); note.classList.remove('ok'); note.textContent = 'Проверьте имя и телефон — без них диспетчер не дозвонится.'; }
+        return;
+      }
+      var btn = f.querySelector('button[type="submit"]'), span = btn ? btn.querySelector('span') : null;
+      if (btn) { btn.disabled = true; btn.style.opacity = '.75'; }
+      if (span) span.textContent = 'Заявка принята';
+      if (note) {
+        note.classList.remove('warn'); note.classList.add('ok');
+        note.textContent = 'Спасибо, ' + name.value.trim() + '! Диспетчер перезвонит в течение 15 минут и подтвердит расчёт.';
+      }
+    });
+  }
+
+  /* ---------- motion ---------- */
+  function initMotion() {
+    gsap.registerPlugin(ScrollTrigger);
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    tl.to('.hero-title .ln > span', { yPercent: 0, duration: 1.05, stagger: 0.09 }, 0.05)
+      .from('.hdr-in', { y: -22, opacity: 0, duration: 0.7 }, 0)
+      .from('.hero-meta', { y: -14, opacity: 0, duration: 0.6 }, 0.1)
+      .from('.hero-lead', { y: 24, opacity: 0, duration: 0.8 }, 0.55)
+      .from('.hero-cta', { y: 20, opacity: 0, duration: 0.7 }, 0.7)
+      .from('.hero-num', { y: 18, opacity: 0, duration: 0.6, stagger: 0.07 }, 0.8)
+      .from('.board', { y: 42, opacity: 0, duration: 0.95 }, 0.55)
+      .from('.board-row', { opacity: 0, x: 26, duration: 0.55, stagger: 0.08 }, 0.95)
+      .from('.ticker', { opacity: 0, duration: 0.6 }, 1.15);
+
+    ScrollTrigger.batch('[data-reveal]', {
+      start: 'top 88%',
+      once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.85, stagger: 0.08, ease: 'power3.out' });
+      }
+    });
+
+    $$('[data-count]').forEach(function (el) {
+      var end = parseFloat(el.getAttribute('data-count')) || 0;
+      var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var fmt = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      var o = { v: 0 };
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 92%',
+        once: true,
+        onEnter: function () {
+          gsap.to(o, {
+            v: end, duration: 1.9, ease: 'power2.out',
+            onUpdate: function () { el.textContent = fmt.format(o.v) + suffix; }
+          });
+        }
+      });
+    });
+
+    gsap.to('.hero-title', {
+      yPercent: -7, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.board', {
+      yPercent: -5, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+    gsap.to('.ghost', {
+      yPercent: 18, ease: 'none',
+      scrollTrigger: { trigger: '.sec', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+
+    var path = doc.getElementById('routePath');
+    if (path && path.getTotalLength) {
+      var len = path.getTotalLength();
+      path.style.strokeDasharray = len + ' ' + len;
+      path.style.strokeDashoffset = len;
+      gsap.to(path, {
+        strokeDashoffset: 0, ease: 'none',
+        scrollTrigger: { trigger: '.map-panel', start: 'top 92%', end: 'bottom 55%', scrub: 0.6 }
+      });
+    }
+
+    if (window.VanillaTilt && fine) {
+      VanillaTilt.init($$('.svc-card'), {
+        max: 6, speed: 600, glare: true, 'max-glare': 0.12,
+        scale: 1.012, gyroscope: false, reverse: false
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

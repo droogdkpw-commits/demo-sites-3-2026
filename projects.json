@@ -1,0 +1,224 @@
+{
+ "projects": [
+  {
+   "slug": "artvill-01",
+   "title": "Артвилл",
+   "company": "Артвилл",
+   "category": "Строительство и ремонт",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/artvill-01/",
+   "tags": [
+    "строительство"
+   ]
+  },
+  {
+   "slug": "nosma-stroy-02",
+   "title": "Носма Строй",
+   "company": "Носма Строй",
+   "category": "Строительство и ремонт",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/nosma-stroy-02/",
+   "tags": [
+    "строительство"
+   ]
+  },
+  {
+   "slug": "vira-artstroy-kompaniya-po-dizaynu-inter-03",
+   "title": "Вира-АртСтрой",
+   "company": "Вира-АртСтрой, компания по дизайну интерьера и ремонту",
+   "category": "Строительство и ремонт",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/vira-artstroy-kompaniya-po-dizaynu-inter-03/",
+   "tags": [
+    "строительство"
+   ]
+  },
+  {
+   "slug": "trafik-avtokompleks-04",
+   "title": "Трафик",
+   "company": "Трафик, автокомплекс",
+   "category": "Автосервис и детейлинг",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/trafik-avtokompleks-04/",
+   "tags": [
+    "автосервис"
+   ]
+  },
+  {
+   "slug": "k5-avtoservis-05",
+   "title": "К5",
+   "company": "К5, автосервис",
+   "category": "Автосервис и детейлинг",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/k5-avtoservis-05/",
+   "tags": [
+    "автосервис"
+   ]
+  },
+  {
+   "slug": "avtolegend-06",
+   "title": "Автолегенд",
+   "company": "Автолегенд, ООО",
+   "category": "Автосервис и детейлинг",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/avtolegend-06/",
+   "tags": [
+    "автосервис"
+   ]
+  },
+  {
+   "slug": "azimut-tehtsentr-07",
+   "title": "Азимут",
+   "company": "Азимут, техцентр",
+   "category": "Автосервис и детейлинг",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/azimut-tehtsentr-07/",
+   "tags": [
+    "автосервис"
+   ]
+  },
+  {
+   "slug": "vtm-yug-klinika-08",
+   "title": "ВТМ-Юг",
+   "company": "ВТМ-Юг, клиника",
+   "category": "Стоматология и медицина",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/vtm-yug-klinika-08/",
+   "tags": [
+    "стоматология"
+   ]
+  },
+  {
+   "slug": "alfa-tsentr-zdorovya-09",
+   "title": "Альфа-Центр Здоровья",
+   "company": "Альфа-Центр Здоровья",
+   "category": "Стоматология и медицина",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/alfa-tsentr-zdorovya-09/",
+   "tags": [
+    "стоматология"
+   ]
+  },
+  {
+   "slug": "semeynaya-poliklinika-1-10",
+   "title": "Семейная поликлиника №1",
+   "company": "Семейная поликлиника №1",
+   "category": "Стоматология и медицина",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/semeynaya-poliklinika-1-10/",
+   "tags": [
+    "стоматология"
+   ]
+  },
+  {
+   "slug": "citymed-meditsinskiy-tsentr-11",
+   "title": "CityMed",
+   "company": "CityMed, медицинский центр",
+   "category": "Стоматология и медицина",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/citymed-meditsinskiy-tsentr-11/",
+   "tags": [
+    "стоматология"
+   ]
+  },
+  {
+   "slug": "jim-wood-mebelnaya-studiya-12",
+   "title": "Jim Wood",
+   "company": "Jim Wood, мебельная студия",
+   "category": "Производство мебели",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/jim-wood-mebelnaya-studiya-12/",
+   "tags": [
+    "производство"
+   ]
+  },
+  {
+   "slug": "dpstudio-pro-masterskaya-mebeli-na-zakaz-13",
+   "title": "Dpstudio. pro",
+   "company": "Dpstudio. pro, мастерская мебели на заказ",
+   "category": "Производство мебели",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/dpstudio-pro-masterskaya-mebeli-na-zakaz-13/",
+   "tags": [
+    "производство"
+   ]
+  },
+  {
+   "slug": "anturazh-salon-shtor-i-interernogo-dekor-14",
+   "title": "Антураж",
+   "company": "Антураж, салон штор и интерьерного декора",
+   "category": "Производство мебели",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/anturazh-salon-shtor-i-interernogo-dekor-14/",
+   "tags": [
+    "производство"
+   ]
+  },
+  {
+   "slug": "pereezd-pro-muvingovaya-kompaniya-15",
+   "title": "Переезд.про",
+   "company": "Переезд.про, мувинговая компания",
+   "category": "Логистика и грузоперевозки",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/pereezd-pro-muvingovaya-kompaniya-15/",
+   "tags": [
+    "логистика"
+   ]
+  },
+  {
+   "slug": "baykal-servis-transportnaya-kompaniya-16",
+   "title": "Байкал Сервис",
+   "company": "Байкал Сервис, транспортная компания",
+   "category": "Логистика и грузоперевозки",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/baykal-servis-transportnaya-kompaniya-16/",
+   "tags": [
+    "логистика"
+   ]
+  },
+  {
+   "slug": "rent-a-trak-kompaniya-po-arende-avtofurg-17",
+   "title": "Рент-А-Трак",
+   "company": "Рент-А-Трак, компания по аренде автофургонов",
+   "category": "Логистика и грузоперевозки",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/rent-a-trak-kompaniya-po-arende-avtofurg-17/",
+   "tags": [
+    "логистика"
+   ]
+  },
+  {
+   "slug": "ekspress-otchetnost-kompaniya-po-buhgalt-18",
+   "title": "Экспресс отчетность",
+   "company": "Экспресс отчетность, компания по бухгалтерским услугам и налоговому учету",
+   "category": "B2B-услуги",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/ekspress-otchetnost-kompaniya-po-buhgalt-18/",
+   "tags": [
+    "b2b-услуги"
+   ]
+  },
+  {
+   "slug": "konsalt-grupp-19",
+   "title": "Консалт-групп",
+   "company": "Консалт-групп, ООО",
+   "category": "B2B-услуги",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/konsalt-grupp-19/",
+   "tags": [
+    "b2b-услуги"
+   ]
+  },
+  {
+   "slug": "mir-adresov-rialdial-20",
+   "title": "Мир адресов",
+   "company": "Мир адресов, ООО РиалДиал",
+   "category": "B2B-услуги",
+   "repo": "demo-sites-3-2026",
+   "url": "https://droogdkpw-commits.github.io/demo-sites-3-2026/mir-adresov-rialdial-20/",
+   "tags": [
+    "b2b-услуги"
+   ]
+  }
+ ]
+}

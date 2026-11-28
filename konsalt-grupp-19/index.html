@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Консалт-групп — бухгалтерия, налоги и право для бизнеса. Москва</title>
+<meta name="description" content="Консалт-групп, ООО: бухгалтерское сопровождение, налоговое планирование, регистрация бизнеса, кадры, юристы и финансовый аудит. Москва. 12 лет практики, 300 клиентов, 0 штрафов.">
+<meta name="theme-color" content="#10100e">
+<meta property="og:title" content="Консалт-групп — тихий порядок в цифрах">
+<meta property="og:description" content="Бухгалтерия, налоги, кадры и юристы одной командой. Москва. 12 лет практики, 300 клиентов, 0 штрафов.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Prata&display=swap" rel="stylesheet">
+<style>
+/* ============ base ============ */
+:root{
+  --bg:#10100e; --panel:#1a1916; --ink:#f2efe6; --muted:#9b968a;
+  --accent:#d4af37; --accent2:#8ca07a; --line:rgba(212,175,55,.18);
+  --panel-2:#141310; --soft:rgba(212,175,55,.07); --soft-2:rgba(242,239,230,.045);
+  --gold:linear-gradient(105deg,#f6e7b0 0%,#d4af37 46%,#a8842a 100%);
+  --serif:'Prata',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1); --shadow:0 30px 80px -40px rgba(0,0,0,.9);
+  --container:1280px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.65;font-weight:400;letter-spacing:.005em;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 620px at 82% -10%,rgba(212,175,55,.10),transparent 62%),
+    radial-gradient(760px 520px at 6% 12%,rgba(140,160,122,.055),transparent 66%),
+    radial-gradient(700px 700px at 50% 118%,rgba(212,175,55,.06),transparent 70%);
+  background-attachment:fixed;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:screen;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,dl,dd,dt,figure,blockquote{margin:0;padding:0}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.012em;margin:0}
+p{margin:0}
+::selection{background:rgba(212,175,55,.28);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+main,footer{position:relative;z-index:2}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(20px,4.2vw,56px)}
+.section{position:relative;padding-block:clamp(64px,8.5vw,132px);scroll-margin-top:96px}
+.section--line{border-top:1px solid var(--line)}
+.kicker{
+  display:flex;align-items:center;gap:12px;margin:0 0 22px;
+  font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;box-shadow:0 0 0 4px rgba(212,175,55,.12)}
+.sec-title{font-size:clamp(30px,3.55vw,52px);max-width:20ch;text-wrap:balance}
+.sec-sub{color:var(--muted);font-size:clamp(15px,1.12vw,17px);max-width:52ch;line-height:1.72}
+.sig-line{display:block;width:clamp(90px,11vw,150px);height:1px;margin:30px 0 0;background:var(--gold);opacity:.85}
+.sec-head{display:grid;gap:6px;margin-bottom:clamp(36px,4.6vw,66px)}
+.sec-head--split{grid-template-columns:1.15fr .85fr;align-items:end;gap:clamp(24px,4vw,64px)}
+.sec-head--split .sec-sub{padding-bottom:6px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:17px 30px;border:1px solid transparent;border-radius:2px;
+  font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  transition:transform .35s var(--ease),background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease);
+  position:relative;overflow:hidden;
+}
+.btn--gold{background:var(--gold);color:#17150f;box-shadow:0 14px 34px -20px rgba(212,175,55,.85)}
+.btn--gold:hover{transform:translateY(-2px);box-shadow:0 22px 44px -22px rgba(212,175,55,.95)}
+.btn--ghost{border-color:rgba(242,239,230,.24);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.btn--sm{padding:12px 20px;font-size:11px;letter-spacing:.12em}
+/* ============ preloader ============ */
+.preloader{
+  position:fixed;inset:0;z-index:400;display:grid;place-items:center;
+  background:radial-gradient(70% 60% at 50% 44%,#19170f 0%,#10100e 62%,#0b0b09 100%);
+  transition:opacity .7s ease,visibility .7s ease;
+}
+.preloader.is-done{opacity:0;visibility:hidden}
+.preloader__inner{display:grid;justify-items:center;gap:22px;padding:24px}
+.preloader__mark{color:var(--accent);width:54px;height:54px;opacity:.95}
+.preloader__mark svg{width:100%;height:100%}
+.preloader__word{font-family:var(--serif);font-size:clamp(22px,3vw,30px);letter-spacing:.06em}
+.preloader__bar{width:min(240px,60vw);height:1px;background:rgba(242,239,230,.14);overflow:hidden;position:relative}
+.preloader__bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:preload 1.35s var(--ease) forwards}
+@keyframes preload{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.preloader__note{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+/* ============ header ============ */
+.header{position:fixed;inset:0 0 auto;z-index:130;transition:background .45s var(--ease),border-color .45s var(--ease),backdrop-filter .45s var(--ease)}
+.header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);opacity:0;transition:opacity .4s ease}
+.header.is-scrolled{background:rgba(16,16,14,.82);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2)}
+.header.is-scrolled::after{opacity:1}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:86px}
+.logo{display:flex;align-items:center;gap:13px;flex:none}
+.logo__mark{width:42px;height:42px;color:var(--accent);flex:none;transition:transform .5s var(--ease)}
+.logo:hover .logo__mark{transform:rotate(90deg)}
+.logo__mark svg{width:100%;height:100%}
+.logo__text{display:grid;gap:1px;line-height:1.15}
+.logo__text b{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.01em}
+.logo__text i{font-style:normal;font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.1vw,30px)}
+.nav a{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:rgba(242,239,230,.78);position:relative;padding:6px 0;transition:color .3s ease}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{transform:scaleX(1)}
+.header__side{display:flex;align-items:center;gap:18px;flex:none}
+.header__phone{font-size:13.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:color .3s ease}
+.header__phone:hover{color:var(--accent)}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:2px;position:relative;flex:none}
+.burger span{position:absolute;left:13px;right:13px;height:1px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s ease,top .4s var(--ease)}
+.burger span:nth-child(1){top:18px}
+.burger span:nth-child(2){top:27px}
+body.menu-open .burger span:nth-child(1){top:22px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){top:22px;transform:rotate(-45deg)}
+/* mobile menu */
+.menu{position:fixed;inset:0;z-index:120;background:rgba(13,13,11,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .45s var(--ease),visibility .45s,transform .45s var(--ease);overflow-y:auto}
+.menu.is-open{opacity:1;visibility:visible;transform:none}
+.menu__inner{padding:clamp(110px,16vh,150px) clamp(20px,6vw,56px) 48px;display:grid;gap:44px;min-height:100%}
+.menu__nav{display:grid;gap:2px}
+.menu__nav a{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(242,239,230,.07);font-family:var(--serif);font-size:clamp(24px,6.4vw,34px);transition:color .3s ease,padding-left .3s ease}
+.menu__nav a:hover{color:var(--accent);padding-left:8px}
+.menu__nav a i{font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--accent);opacity:.8}
+.menu__foot{display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.menu__foot a{font-size:17px;font-weight:700;color:var(--ink)}
+.menu__foot a:hover{color:var(--accent)}
+/* ============ hero ============ */
+.hero{position:relative;padding-top:clamp(118px,15vw,178px);padding-bottom:clamp(36px,4vw,54px);overflow:hidden}
+.hero__bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero__halo{position:absolute;right:-24vw;top:-22vw;width:84vw;height:84vw;max-width:1180px;max-height:1180px;
+  background:radial-gradient(circle at 50% 50%,rgba(212,175,55,.17),rgba(212,175,55,.055) 42%,transparent 70%);filter:blur(6px)}
+.hero__grid-lines{position:absolute;inset:0;
+  background-image:linear-gradient(90deg,rgba(212,175,55,.06) 1px,transparent 1px),linear-gradient(0deg,rgba(242,239,230,.025) 1px,transparent 1px);
+  background-size:calc(100% / 6) 100%,100% 120px;mask-image:linear-gradient(180deg,transparent,#000 18%,#000 72%,transparent)}
+.hero .container{position:relative;z-index:1}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(272px,.6fr);gap:clamp(30px,4.6vw,76px);align-items:end}
+.hero__eyebrow{margin-bottom:26px}
+.hero__title{font-size:clamp(40px,6.1vw,94px);line-height:.985;letter-spacing:-.02em}
+.hline{display:block}
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.09em;margin-bottom:-.09em}
+.hwi{display:inline-block;will-change:transform}
+.hwi.accent{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__lead{margin-top:clamp(22px,2.4vw,32px);max-width:51ch;color:rgba(242,239,230,.72);font-size:clamp(15px,1.2vw,17.5px);line-height:1.72}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,3.2vw,40px)}
+.dossier{
+  position:relative;padding:clamp(24px,2.4vw,34px);border:1px solid var(--line);background:
+    linear-gradient(160deg,rgba(212,175,55,.075),rgba(26,25,22,.86) 42%,rgba(20,19,16,.92));
+  box-shadow:var(--shadow);backdrop-filter:blur(6px);
+}
+.dossier::before,.dossier::after{content:"";position:absolute;width:18px;height:18px;border:1px solid var(--accent);opacity:.6}
+.dossier::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.dossier::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.dossier__label{font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:clamp(20px,2.4vw,30px)}
+.dossier__big{display:flex;align-items:baseline;gap:14px;padding-bottom:clamp(18px,2vw,26px);border-bottom:1px solid var(--line)}
+.dossier__big b{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,76px);line-height:.8;color:var(--accent)}
+.dossier__big span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);max-width:12ch;line-height:1.5}
+.dossier__rows{display:grid;gap:0;margin-top:6px}
+.dossier__row{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid rgba(242,239,230,.06);font-size:12.5px}
+.dossier__row:last-child{border-bottom:0;padding-bottom:0}
+.dossier__row dt{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.dossier__row dd{color:var(--ink);font-weight:500}
+.dossier__seal{
+  position:absolute;right:clamp(20px,2.4vw,30px);top:clamp(20px,2.4vw,30px);
+  display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(212,175,55,.4);border-radius:50%;
+  font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:rgba(212,175,55,.75);transform:rotate(-12deg)
+}
+.hero__stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:clamp(40px,5vw,72px);background:rgba(242,239,230,.075)}
+.hero__stats .stats__item{background:var(--bg);padding:clamp(18px,2vw,26px) clamp(14px,1.6vw,24px)}
+.stats__item{display:grid;gap:6px}
+.stats__num{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1;color:var(--ink);display:flex;align-items:baseline;gap:4px}
+.stats__num em{font-style:normal;font-size:.42em;color:var(--accent);letter-spacing:.04em}
+.stats__label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.hero__scroll{display:flex;align-items:center;gap:12px;margin-top:clamp(26px,3vw,40px);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.hero__scroll i{display:block;width:52px;height:1px;background:linear-gradient(90deg,var(--accent),transparent);animation:scrollPulse 2.4s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{transform:scaleX(.5);opacity:.5;transform-origin:left}50%{transform:scaleX(1);opacity:1;transform-origin:left}}
+/* ============ services ============ */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
+.cards__item{perspective:900px}
+.card{
+  position:relative;height:100%;display:flex;flex-direction:column;gap:14px;
+  padding:clamp(22px,2.3vw,32px);border:1px solid rgba(242,239,230,.09);
+  background:linear-gradient(168deg,rgba(26,25,22,.94),rgba(18,17,14,.94));
+  transition:border-color .45s var(--ease),box-shadow .45s var(--ease),background .45s var(--ease);
+  transform-style:preserve-3d;min-height:clamp(220px,20vw,260px);overflow:hidden;
+}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 78% 0%,rgba(212,175,55,.14),transparent 68%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.card::after{content:"";position:absolute;top:0;left:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.card--tilt{transform:translateZ(0)}
+.card:hover{border-color:rgba(212,175,55,.42);box-shadow:0 26px 60px -42px rgba(0,0,0,.95)}
+.card:hover::before{opacity:1}
+.card:hover::after{transform:scaleX(1)}
+.card__num{font-size:10px;letter-spacing:.28em;color:var(--accent);opacity:.85;transform:translateZ(24px)}
+.card__title{font-size:clamp(19px,1.7vw,23px);line-height:1.25;max-width:17ch;transform:translateZ(34px)}
+.card__desc{color:var(--muted);font-size:13.5px;line-height:1.65;flex:1;transform:translateZ(20px)}
+.card__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid rgba(242,239,230,.08);transform:translateZ(26px)}
+.card__price{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.card__arrow{color:var(--accent);font-size:18px;line-height:1;transition:transform .4s var(--ease)}
+.card:hover .card__arrow{transform:translateX(5px)}
+/* ============ calculator ============ */
+.calc{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(18px,2.4vw,34px);align-items:start}
+.calc__controls{display:grid;gap:clamp(20px,2.2vw,28px);padding:clamp(22px,2.6vw,36px);border:1px solid rgba(242,239,230,.09);background:rgba(20,19,16,.62)}
+.ctrl__label{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:12px}
+.ctrl__label span:first-child{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,239,230,.82);font-weight:600}
+.ctrl__hint{font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg__btn{
+  flex:1 1 auto;min-width:78px;padding:13px 14px;border:1px solid rgba(242,239,230,.12);
+  font-size:12.5px;font-weight:600;letter-spacing:.03em;color:rgba(242,239,230,.72);
+  transition:border-color .3s ease,color .3s ease,background .3s ease,transform .3s var(--ease);
+}
+.seg__btn:hover{border-color:rgba(212,175,55,.5);color:var(--ink)}
+.seg__btn.is-active{background:linear-gradient(120deg,rgba(212,175,55,.2),rgba(212,175,55,.06));border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(212,175,55,.25)}
+.staffrow{display:flex;align-items:center;gap:16px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:2px;margin:12px 0;
+  background:linear-gradient(90deg,var(--accent) var(--fill,10%),rgba(242,239,230,.16) var(--fill,10%));
+  outline:none;border-radius:2px;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid #14130f;box-shadow:0 0 0 1px var(--accent),0 0 18px rgba(212,175,55,.55);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid #14130f;box-shadow:0 0 0 1px var(--accent);cursor:grab}
+.staffout{font-family:var(--serif);font-size:22px;color:var(--accent);min-width:42px;text-align:right;flex:none}
+.staffscale{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.14em;color:var(--muted);margin-top:-6px}
+.calc__panel{
+  position:sticky;top:104px;padding:clamp(24px,2.8vw,38px);
+  border:1px solid rgba(212,175,55,.3);background:
+    radial-gradient(120% 90% at 100% 0%,rgba(212,175,55,.14),transparent 60%),
+    linear-gradient(170deg,#1c1a15,#121110);
+  box-shadow:0 40px 90px -60px rgba(0,0,0,1),inset 0 1px 0 rgba(242,239,230,.05);
+}
+.calc__panel-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.calc__total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.calc__sum{font-family:var(--serif);font-size:clamp(40px,4.6vw,62px);line-height:1;color:var(--ink);letter-spacing:-.02em}
+.calc__cur{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.calc__note{font-size:12px;color:var(--muted);margin-bottom:22px}
+.calc__break{display:grid;gap:0;margin:0 0 22px;border-top:1px solid rgba(242,239,230,.1)}
+.calc__break li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(242,239,230,.07);font-size:13px;color:rgba(242,239,230,.75)}
+.calc__break b{font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc__break i{font-style:normal;color:var(--accent)}
+.calc__foot{display:grid;gap:6px;margin-bottom:24px;padding:14px 16px;border-left:2px solid rgba(212,175,55,.5);background:rgba(212,175,55,.05);font-size:12.5px;color:var(--muted);line-height:1.6}
+.calc__foot b{color:var(--ink);font-weight:600}
+.calc__panel .btn{width:100%}
+/* ============ trust ============ */
+.trust{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,84px);align-items:start}
+.trust .sig-line{margin-bottom:clamp(22px,2.6vw,32px)}
+.trust__text p{color:var(--muted);font-size:15px;line-height:1.75;margin-bottom:26px;max-width:46ch}
+.trust__list{display:grid;gap:14px;list-style:none}
+.trust__list li{position:relative;padding-left:26px;font-size:14px;color:rgba(242,239,230,.86);line-height:1.6}
+.trust__list li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:1px;background:var(--accent);box-shadow:6px 0 0 -0.5px rgba(212,175,55,.4)}
+.trust__grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(242,239,230,.08);border:1px solid rgba(242,239,230,.08)}
+.trust__cell{background:linear-gradient(160deg,rgba(26,25,22,.98),rgba(17,16,13,.98));padding:clamp(22px,2.6vw,34px);display:grid;gap:8px;position:relative;overflow:hidden}
+.trust__cell::after{content:"";position:absolute;right:-30px;bottom:-30px;width:90px;height:90px;border:1px solid rgba(212,175,55,.14);border-radius:50%}
+.trust__cell .stats__num{font-size:clamp(34px,4vw,52px)}
+.trust__cell p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+/* ============ process ============ */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,30px);position:relative;padding-top:34px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--accent),rgba(212,175,55,.35) 55%,rgba(242,239,230,.1))}
+.step{position:relative;display:grid;gap:12px;padding-right:clamp(4px,1.4vw,20px)}
+.step::before{content:"";position:absolute;left:0;top:-38px;width:9px;height:9px;border:1px solid var(--accent);background:var(--bg);transform:rotate(45deg)}
+.step__num{font-family:var(--serif);font-size:13px;color:var(--accent);letter-spacing:.1em}
+.step h3{font-size:clamp(19px,1.85vw,25px);line-height:1.2}
+.step p{font-size:13.5px;color:var(--muted);line-height:1.68}
+/* ============ reviews ============ */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.quote{position:relative;display:flex;flex-direction:column;gap:20px;padding:clamp(24px,2.6vw,34px);border:1px solid rgba(242,239,230,.09);background:linear-gradient(170deg,rgba(25,24,20,.9),rgba(17,16,13,.9))}
+.quote::before{content:"“";position:absolute;top:8px;right:20px;font-family:var(--serif);font-size:74px;line-height:1;color:rgba(212,175,55,.18)}
+.quote blockquote{font-size:14.5px;line-height:1.75;color:rgba(242,239,230,.84);flex:1;position:relative;z-index:1}
+.quote figcaption{display:grid;gap:2px;padding-top:16px;border-top:1px solid rgba(242,239,230,.08)}
+.quote figcaption b{font-family:var(--serif);font-weight:400;font-size:16px;color:var(--accent)}
+.quote figcaption span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* ============ contacts ============ */
+.contacts{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(18px,2.4vw,32px);align-items:start}
+.contacts__left{display:grid;gap:clamp(18px,2.2vw,26px)}
+.contacts__list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(242,239,230,.08);border:1px solid rgba(242,239,230,.08)}
+.contacts__list li{display:grid;gap:4px;padding:clamp(18px,2vw,26px);background:rgba(19,18,15,.92)}
+.contacts__list span{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.contacts__list a,.contacts__list p{font-size:clamp(15px,1.4vw,18px);font-weight:600;letter-spacing:.01em;transition:color .3s ease}
+.contacts__list a:hover{color:var(--accent)}
+.map-wrap{position:relative;border:1px solid rgba(242,239,230,.09);background:#121110;overflow:hidden}
+.map{width:100%;height:auto;display:block}
+.map text{font-family:var(--sans);fill:rgba(242,239,230,.44);font-size:8.5px;letter-spacing:.22em;text-transform:uppercase}
+.map__marker-ring{transform-box:fill-box;transform-origin:center;animation:mapPulse 3.2s ease-out infinite}
+@keyframes mapPulse{0%{transform:scale(.55);opacity:.85}70%{transform:scale(2.1);opacity:0}100%{opacity:0}}
+.map__label{font-family:var(--serif)!important;font-size:13px!important;letter-spacing:.06em!important;fill:var(--accent)!important}
+.map__box{fill:none;stroke:rgba(212,175,55,.32);stroke-width:1}
+/* form */
+.form{padding:clamp(24px,2.8vw,38px);border:1px solid rgba(212,175,55,.28);background:
+  radial-gradient(110% 70% at 100% 0%,rgba(212,175,55,.1),transparent 62%),
+  linear-gradient(165deg,#1b1914,#121110);box-shadow:0 40px 90px -70px #000}
+.form__title{font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);line-height:1.2}
+.form__sub{font-size:13px;color:var(--muted);margin:8px 0 22px;line-height:1.6}
+.form__fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px}
+.field--full{grid-column:1/-1}
+.field span{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea{
+  width:100%;padding:14px 15px;border:1px solid rgba(242,239,230,.13);background:rgba(10,10,8,.65);
+  color:var(--ink);font-family:var(--sans);font-size:14px;border-radius:2px;
+  transition:border-color .3s ease,box-shadow .3s ease,background .3s ease;resize:vertical;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(155,150,138,.6)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,175,55,.12);background:rgba(10,10,8,.85)}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:11.5px;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{position:absolute;opacity:0;width:0;height:0}
+.check i{flex:none;width:15px;height:15px;border:1px solid rgba(242,239,230,.3);margin-top:1px;position:relative;transition:border-color .3s ease,background .3s ease}
+.check input:checked+i{background:var(--accent);border-color:var(--accent)}
+.check input:checked+i::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #17150f;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.form__msg{font-size:12px;color:#e0a04a;min-height:1px;grid-column:1/-1;margin:0}
+.form__success{display:none}
+form.is-sent .form__fields{display:none}
+form.is-sent .form__success{display:grid;gap:10px;padding-top:6px}
+.form__success-title{font-family:var(--serif);font-size:24px;color:var(--accent)}
+.form__success p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.form__success a{color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:1px}
+/* ============ footer ============ */
+.footer{border-top:1px solid var(--line);padding-block:clamp(34px,4vw,54px) 26px;margin-top:clamp(20px,4vw,60px);background:linear-gradient(180deg,transparent,rgba(10,10,8,.55))}
+.footer__top{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:clamp(24px,3vw,38px);border-bottom:1px solid rgba(242,239,230,.07)}
+.footer .logo__text b{font-size:15px}
+.footer__nav{display:flex;gap:clamp(14px,2vw,26px);flex-wrap:wrap}
+.footer__nav a{font-size:12px;letter-spacing:.05em;color:var(--muted);transition:color .3s ease}
+.footer__nav a:hover{color:var(--accent)}
+.footer__up{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px;transition:color .3s ease}
+.footer__up:hover{color:var(--accent)}
+.footer__bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:11.5px;color:rgba(155,150,138,.82);letter-spacing:.03em}
+.footer__credit a{color:var(--ink);border-bottom:1px solid rgba(212,175,55,.45);padding-bottom:1px;transition:color .3s ease,border-color .3s ease}
+.footer__credit a:hover{color:var(--accent);border-color:var(--accent)}
+/* ============ cursor ============ */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:300;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
+.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent);box-shadow:0 0 10px rgba(212,175,55,.8)}
+.cursor-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(212,175,55,.55);transition:background .3s ease,border-color .3s ease}
+html.cursor-on .cursor-dot,html.cursor-on .cursor-ring{opacity:1}
+html.cursor-on,html.cursor-on a,html.cursor-on button,html.cursor-on .card{cursor:none}
+html.cursor-on input,html.cursor-on textarea,html.cursor-on label{cursor:auto}
+/* reveal defaults (only when JS animation is active) */
+html.motion [data-reveal]{opacity:0}
+/* ============ responsive ============ */
+@media (max-width:1200px){
+  .nav{gap:16px}
+  .nav a{font-size:12px}
+  .header__phone{display:none}
+}
+@media (max-width:1024px){
+  .nav{display:none}
+  .burger{display:block}
+  .header__inner{height:76px}
+  .hero{padding-top:clamp(104px,15vw,140px)}
+  .hero__grid{grid-template-columns:1fr;gap:36px}
+  .dossier{max-width:440px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc{grid-template-columns:1fr}
+  .calc__panel{position:static}
+  .trust{grid-template-columns:1fr;gap:34px}
+  .trust__grid{max-width:560px}
+  .steps{grid-template-columns:1fr 1fr;gap:30px 24px;padding-top:0}
+  .steps::before{display:none}
+  .step::before{display:none}
+  .step{padding:22px 0 0;border-top:1px solid rgba(242,239,230,.1)}
+  .quotes{grid-template-columns:1fr 1fr}
+  .quotes .quote:last-child{grid-column:1/-1}
+  .contacts{grid-template-columns:1fr}
+  .sec-head--split{grid-template-columns:1fr;align-items:start;gap:18px}
+  .sec-head--split .sec-sub{padding-bottom:0}
+}
+@media (max-width:768px){
+  .section{padding-block:clamp(52px,10vw,84px)}
+  .hero__title{font-size:clamp(35px,10.4vw,54px)}
+  .hero__stats{grid-template-columns:1fr 1fr}
+  .cards{grid-template-columns:1fr}
+  .card{min-height:0}
+  .quotes{grid-template-columns:1fr}
+  .quotes .quote:last-child{grid-column:auto}
+  .contacts__list{grid-template-columns:1fr}
+  .form__fields{grid-template-columns:1fr}
+  .footer__top{align-items:flex-start;flex-direction:column;gap:18px}
+  .footer__bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  .hero__lead{max-width:none}
+  .calc__controls,.calc__panel{padding:20px}
+  .steps{grid-template-columns:1fr;gap:24px}
+  .step{padding-top:18px}
+  .dossier__row{grid-template-columns:72px 1fr}
+  .btn{padding:15px 22px;font-size:12px}
+  .hero__cta .btn{flex:1 1 auto}
+}
+@media (max-width:430px){
+  .container{padding-inline:18px}
+  .header__inner{height:70px}
+  .logo__mark{width:36px;height:36px}
+  .logo__text b{font-size:15px}
+  .header .btn--sm{display:none}
+  .kicker{font-size:10px;letter-spacing:.22em;gap:9px}
+  .sec-title{font-size:clamp(27px,8.4vw,34px)}
+  .hero{min-height:0}
+  .hero__cta{flex-direction:column}
+  .hero__cta .btn{width:100%}
+  .stats__num{font-size:30px}
+  .hero__stats .stats__item{padding:16px 14px}
+  .trust__grid{grid-template-columns:1fr}
+  .dossier__big b{font-size:52px}
+  .calc__sum{font-size:38px}
+  .seg__btn{padding:12px 10px;font-size:11.5px;min-width:0}
+  .map-wrap{display:none}
+  .footer__nav{gap:12px}
+  .preloader__word{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .hero__scroll i{animation:none}
+  .map__marker-ring{animation:none;opacity:.45}
+  .preloader__bar i{transform:scaleX(1);animation:none}
+}
+</style>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="crest" viewBox="0 0 48 48">
+      <rect x="1.5" y="1.5" width="45" height="45" fill="none" stroke="currentColor" stroke-width="1"/>
+      <rect x="6" y="6" width="36" height="36" fill="none" stroke="currentColor" stroke-width=".5" opacity=".45"/>
+      <path d="M15.5 31.5V16.5l9 15V16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
+      <path d="M28.5 16.5h5v15" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="15.5" cy="24" r=".9" fill="currentColor"/>
+    </symbol>
+    <linearGradient id="mapGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e7b0"/>
+      <stop offset=".5" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#a8842a"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark"><svg viewBox="0 0 48 48"><use href="#crest"/></svg></div>
+    <div class="preloader__word">Консалт-групп</div>
+    <div class="preloader__bar"><i></i></div>
+    <div class="preloader__note">B2B · Москва · 12 лет практики</div>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a class="logo" href="#top" aria-label="Консалт-групп — в начало страницы">
+      <span class="logo__mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crest"/></svg></span>
+      <span class="logo__text"><b>Консалт-групп</b><i>B2B · Москва</i></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#trust">О компании</a>
+      <a href="#process">Процесс</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header__side">
+      <a class="header__phone" href="tel:+74959955854">+7 495 995-58-54</a>
+      <a class="btn btn--gold btn--sm" href="#calc">Рассчитать</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="mobileMenu" aria-hidden="true">
+  <div class="menu__inner">
+    <nav class="menu__nav" aria-label="Мобильная навигация">
+      <a href="#services"><i>01</i>Услуги</a>
+      <a href="#calc"><i>02</i>Калькулятор</a>
+      <a href="#trust"><i>03</i>О компании</a>
+      <a href="#process"><i>04</i>Процесс</a>
+      <a href="#reviews"><i>05</i>Отзывы</a>
+      <a href="#contacts"><i>06</i>Контакты</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="tel:+74959955854">+7 495 995-58-54</a>
+      <a href="mailto:info@consult-gp.ru">info@consult-gp.ru</a>
+      <span>Москва · ответ в течение рабочего дня</span>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__halo"></div>
+      <div class="hero__grid-lines"></div>
+    </div>
+    <div class="container">
+      <div class="hero__grid">
+        <div class="hero__main">
+          <p class="hero__eyebrow kicker"><span class="dot"></span>Консалт-групп · B2B-услуги · Москва</p>
+          <h1 class="hero__title">
+            <span class="hline"><span class="hw"><span class="hwi">Порядок</span></span> <span class="hw"><span class="hwi">в</span></span> <span class="hw"><span class="hwi">учёте,</span></span></span>
+            <span class="hline"><span class="hw"><span class="hwi accent">ясность</span></span> <span class="hw"><span class="hwi">в</span></span> <span class="hw"><span class="hwi">решениях.</span></span></span>
+          </h1>
+          <p class="hero__lead">Бухгалтерия, налоги, кадры и юристы — одной командой. Ведём учёт так, чтобы проверки заканчивались скучно, а собственник видел цифры без переводчика.</p>
+          <div class="hero__cta">
+            <a class="btn btn--gold" href="#calc">Рассчитать сопровождение</a>
+            <a class="btn btn--ghost" href="tel:+74959955854">+7 495 995-58-54</a>
+          </div>
+        </div>
+        <aside class="dossier" aria-label="Профиль компании">
+          <div class="dossier__label">кабинет · Москва</div>
+          <div class="dossier__big"><b>12</b><span>лет непрерывной практики</span></div>
+          <dl class="dossier__rows">
+            <div class="dossier__row"><dt>Компания</dt><dd>Консалт-групп, ООО</dd></div>
+            <div class="dossier__row"><dt>Профиль</dt><dd>Учёт · налоги · кадры · право</dd></div>
+            <div class="dossier__row"><dt>Клиентов</dt><dd>300 компаний</dd></div>
+            <div class="dossier__row"><dt>Старт</dt><dd>5 дней после договора</dd></div>
+          </dl>
+          <span class="dossier__seal" aria-hidden="true">CG</span>
+        </aside>
+      </div>
+      <div class="hero__stats">
+        <div class="stats__item"><span class="stats__num"><span data-count="12">12</span></span><span class="stats__label">лет на рынке</span></div>
+        <div class="stats__item"><span class="stats__num"><span data-count="300">300</span></span><span class="stats__label">клиентов</span></div>
+        <div class="stats__item"><span class="stats__num">0</span><span class="stats__label">штрафов</span></div>
+        <div class="stats__item"><span class="stats__num"><span data-count="5">5</span></span><span class="stats__label">дней до старта</span></div>
+      </div>
+      <div class="hero__scroll"><i></i><span>листайте вниз</span></div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="services">
+    <div class="container">
+      <header class="sec-head">
+        <p class="kicker"><span class="dot"></span>01 — направления</p>
+        <h2 class="sec-title" data-reveal="slow">Шесть направлений одного кабинета</h2>
+        <span class="sig-line" aria-hidden="true"></span>
+        <p class="sec-sub">Не нужно собирать подрядчиков по частям: учёт, налоги, кадры и юридические вопросы закрывает одна команда с общим доступом к контексту вашего бизнеса.</p>
+      </header>
+      <div class="cards">
+        <article class="cards__item" data-reveal>
+          <div class="card card--tilt">
+            <span class="card__num">01</span>
+            <h3 class="card__title">Бухгалтерское сопровождение</h3>
+            <p class="card__desc">Учёт, отчётность, зарплата, налоги без штрафов. Ведём первичку, сверяемся с контрагентами, сдаём отчёты заранее.</p>
+            <div class="card__foot"><span class="card__price">от 6 000 ₽/мес</span><span class="card__arrow">→</span></div>
+          </div>
+        </article>
+        <article class="cards__item" data-reveal>
+          <div class="card card--tilt">
+            <span class="card__num">02</span>
+            <h3 class="card__title">Налоговое планирование</h3>
+            <p class="card__desc">Законная оптимизация и сопровождение проверок. Считаем нагрузку до сделки, а не после требования инспекции.</p>
+            <div class="card__foot"><span class="card__price">от 12 000 ₽/мес</span><span class="card__arrow">→</span></div>
+          </div>
+        </article>
+        <article class="cards__item" data-reveal>
+          <div class="card card--tilt">
+            <span class="card__num">03</span>
+            <h3 class="card__title">Регистрация бизнеса</h3>
+            <p class="card__desc">ООО, ИП, изменения, ликвидация под ключ. Готовим документы, подбираем коды и налоговый режим под модель.</p>
+            <div class="card__foot"><span class="card__price">от 9 000 ₽</span><span class="card__arrow">→</span></div>
+          </div>
+        </article>
+        <article class="cards__item" data-reveal>
+          <div class="card card--tilt">
+            <span class="card__num">04</span>
+            <h3 class="card__title">Кадровое администрирование</h3>
+            <p class="card__desc">Договоры, приказы, воинский учёт, СОУТ. Кадровые документы в порядке к любой проверке и к любой смене штата.</p>
+            <div class="card__foot"><span class="card__price">от 5 000 ₽/мес</span><span class="card__arrow">→</span></div>
+          </div>
+        </article>
+        <article class="cards__item" data-reveal>
+          <div class="card card--tilt">
+            <span class="card__num">05</span>
+            <h3 class="card__title">Юридическое сопровождение</h3>
+            <p class="card__desc">Договоры, споры, претензионная работа. Проверяем контрагентов и формулировки, которые потом дорого стоят.</p>
+            <div class="card__foot"><span class="card__price">от 8 000 ₽/мес</span><span class="card__arrow">→</span></div>
+          </div>
+        </article>
+        <article class="cards__item" data-reveal>
+          <div class="card card--tilt">
+            <span class="card__num">06</span>
+            <h3 class="card__title">Финансовый аудит</h3>
+            <p class="card__desc">Проверка учёта, риски, рекомендации. Смотрим цифры как собственник: где теряется маржа и что исправить первым.</p>
+            <div class="card__foot"><span class="card__price">от 15 000 ₽</span><span class="card__arrow">→</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="calc">
+    <div class="container">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="kicker"><span class="dot"></span>02 — расчёт</p>
+          <h2 class="sec-title" data-reveal="slow">Стоимость сопровождения</h2>
+          <span class="sig-line" aria-hidden="true"></span>
+        </div>
+        <p class="sec-sub">Прозрачная модель: форма бизнеса, оборот, штат и дополнительные услуги. Итог — ориентир для разговора; точную смету подтверждаем после аудита.</p>
+      </header>
+      <div class="calc">
+        <div class="calc__controls">
+          <div class="ctrl">
+            <div class="ctrl__label"><span>Форма бизнеса</span><span class="ctrl__hint">ИП · ООО · НКО</span></div>
+            <div class="seg" data-group="form" role="group" aria-label="Форма бизнеса">
+              <button class="seg__btn" type="button" data-value="6000" aria-pressed="false">ИП</button>
+              <button class="seg__btn is-active" type="button" data-value="12000" aria-pressed="true">ООО</button>
+              <button class="seg__btn" type="button" data-value="15000" aria-pressed="false">НКО</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl__label"><span>Оборот в месяц</span><span class="ctrl__hint">влияет на объём документов</span></div>
+            <div class="seg" data-group="turnover" role="group" aria-label="Оборот в месяц">
+              <button class="seg__btn is-active" type="button" data-value="1" aria-pressed="true">до 1 млн</button>
+              <button class="seg__btn" type="button" data-value="1.4" aria-pressed="false">до 5 млн</button>
+              <button class="seg__btn" type="button" data-value="1.9" aria-pressed="false">до 20 млн</button>
+            </div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl__label"><span>Сотрудников</span><span class="ctrl__hint">от 0 до 50 человек</span></div>
+            <div class="staffrow">
+              <input type="range" id="staff" min="0" max="50" step="1" value="5" aria-label="Количество сотрудников">
+              <output class="staffout" id="staffOut" for="staff">5</output>
+            </div>
+            <div class="staffscale"><span>0</span><span>25</span><span>50</span></div>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl__label"><span>Доп. услуги</span><span class="ctrl__hint">можно добавить позже</span></div>
+            <div class="seg" data-group="extra" role="group" aria-label="Дополнительные услуги">
+              <button class="seg__btn is-active" type="button" data-value="0" aria-pressed="true">Нет</button>
+              <button class="seg__btn" type="button" data-value="5000" aria-pressed="false">Кадры</button>
+              <button class="seg__btn" type="button" data-value="8000" aria-pressed="false">Юрист</button>
+              <button class="seg__btn" type="button" data-value="12000" aria-pressed="false">Юрист + кадры</button>
+            </div>
+          </div>
+        </div>
+        <aside class="calc__panel" aria-label="Итоговая стоимость">
+          <p class="calc__panel-label">Стоимость сопровождения</p>
+          <div class="calc__total">
+            <span class="calc__sum" id="calcTotal">13 500</span>
+            <span class="calc__cur">₽ / мес</span>
+          </div>
+          <p class="calc__note">Расчёт по вашим параметрам, без скрытых позиций.</p>
+          <ul class="calc__break">
+            <li><span>Учёт и отчётность</span><b id="baseCost">12 000 ₽</b></li>
+            <li><span>Расчёт по штату — <i id="staffEcho">5</i> чел.</span><b id="staffCost">1 500 ₽</b></li>
+            <li><span>Дополнительные услуги</span><b id="extraCost">—</b></li>
+          </ul>
+          <div class="calc__foot">
+            <span><b>Ответ</b> — в течение рабочего дня</span>
+            <span><b>Старт</b> — через 5 дней после договора</span>
+          </div>
+          <a class="btn btn--gold" href="#contacts">Обсудить с консультантом</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="trust">
+    <div class="container trust">
+      <div class="trust__text">
+        <p class="kicker"><span class="dot"></span>03 — репутация</p>
+        <h2 class="sec-title" data-reveal="slow">Двенадцать лет без громких обещаний</h2>
+        <span class="sig-line" aria-hidden="true"></span>
+        <p>За это время через кабинет прошло 300 компаний — от одного ИП до группы юрлиц. Мы не обещаем «сократить налоги вдвое» и не продаём схемы: наша работа в том, чтобы цифры сходились, сроки не срывались, а проверка заканчивалась без потерь.</p>
+        <ul class="trust__list">
+          <li>Фиксированная смета в договоре — без доплат по ходу работ</li>
+          <li>Персональный консультант отвечает в тот же день</li>
+          <li>Отчётность сдаём заранее, а не в последний час</li>
+          <li>Проверки сопровождаем лично: от запроса до закрытия</li>
+        </ul>
+      </div>
+      <div class="trust__grid" data-reveal>
+        <div class="trust__cell">
+          <span class="stats__num"><span data-count="12">12</span><em>лет</em></span>
+          <p>непрерывной практики в Москве</p>
+        </div>
+        <div class="trust__cell">
+          <span class="stats__num"><span data-count="300">300</span></span>
+          <p>компаний на сопровождении</p>
+        </div>
+        <div class="trust__cell">
+          <span class="stats__num">0</span>
+          <p>штрафов по нашей отчётности</p>
+        </div>
+        <div class="trust__cell">
+          <span class="stats__num"><span data-count="5">5</span><em>дней</em></span>
+          <p>от договора до рабочего старта</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="process">
+    <div class="container">
+      <header class="sec-head">
+        <p class="kicker"><span class="dot"></span>04 — процесс</p>
+        <h2 class="sec-title" data-reveal="slow">Как начинается работа</h2>
+        <span class="sig-line" aria-hidden="true"></span>
+        <p class="sec-sub">Четыре шага без сюрпризов: сначала смотрим документы, затем фиксируем условия — и только потом берёмся за учёт.</p>
+      </header>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <span class="step__num">01</span>
+          <h3>Аудит и бриф</h3>
+          <p>Смотрим первичку, схему налогообложения и договоры. Задаём неудобные вопросы сразу, чтобы не искать ответы в отчётный период.</p>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step__num">02</span>
+          <h3>Договор и доступы</h3>
+          <p>Фиксируем объём работ, смету и сроки. Открываем защищённые доступы и общий канал связи с командой.</p>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step__num">03</span>
+          <h3>Работа и отчётность</h3>
+          <p>Ведём учёт, сдаём отчётность, отвечаем на вопросы в тот же день. Каждый месяц — короткая сводка для собственника.</p>
+        </div>
+        <div class="step" data-reveal>
+          <span class="step__num">04</span>
+          <h3>Сопровождение проверок</h3>
+          <p>Готовим документы и представляем интересы компании без вашего участия. Вы узнаёте о результате, а не о процессе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="reviews">
+    <div class="container">
+      <header class="sec-head">
+        <p class="kicker"><span class="dot"></span>05 — отзывы</p>
+        <h2 class="sec-title" data-reveal="slow">Говорят те, кто доверил учёт</h2>
+        <span class="sig-line" aria-hidden="true"></span>
+      </header>
+      <div class="quotes">
+        <figure class="quote" data-reveal>
+          <blockquote>Пришли с запущенной первичкой и страхом перед проверкой. За месяц навели порядок, восстановили документы и объяснили, где мы теряли деньги. Впервые отчётность не повод для паники.</blockquote>
+          <figcaption><b>Ирина К.</b><span>владелец сети кофеен</span></figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote>Ценю, что не приходится переспрашивать. Вопрос по договору закрывают в тот же день, а по налогам приходят с расчётом, а не с общими словами. Для производственной компании это редкость.</blockquote>
+          <figcaption><b>Дмитрий С.</b><span>финансовый директор производственной компании</span></figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote>Регистрировали студию с нуля: код ОКВЭД, режим, договоры с клиентами — всё собрали за нас. Через год передали ещё и кадры. Спокойно, аккуратно, по срокам.</blockquote>
+          <figcaption><b>Анна П.</b><span>основатель студии дизайна</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="contacts">
+    <div class="container">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="kicker"><span class="dot"></span>06 — контакты</p>
+          <h2 class="sec-title" data-reveal="slow">Приходите с документами — уйдёте с планом</h2>
+          <span class="sig-line" aria-hidden="true"></span>
+        </div>
+        <p class="sec-sub">Позвоните, напишите или оставьте заявку. Ответим в течение рабочего дня и предложим время для аудита.</p>
+      </header>
+      <div class="contacts">
+        <div class="contacts__left">
+          <ul class="contacts__list">
+            <li><span>Телефон</span><a href="tel:+74959955854">+7 495 995-58-54</a></li>
+            <li><span>Почта</span><a href="mailto:info@consult-gp.ru">info@consult-gp.ru</a></li>
+            <li><span>Офис</span><p>Москва</p></li>
+            <li><span>Ответ</span><p>В течение рабочего дня</p></li>
+          </ul>
+          <div class="map-wrap">
+            <svg class="map" viewBox="0 0 560 392" role="img" aria-label="Стилизованная схема Москвы с отмеченным офисом Консалт-групп">
+              <rect width="560" height="392" fill="#121110"/>
+              <g stroke="rgba(242,239,230,.055)" fill="none">
+                <path d="M0 56h560M0 112h560M0 168h560M0 224h560M0 280h560M0 336h560"/>
+                <path d="M56 0v392M112 0v392M168 0v392M224 0v392M280 0v392M336 0v392M392 0v392M448 0v392M504 0v392"/>
+              </g>
+              <g fill="none" stroke="rgba(212,175,55,.2)">
+                <circle cx="292" cy="202" r="146" stroke-dasharray="2 7"/>
+                <circle cx="292" cy="202" r="96"/>
+                <circle cx="292" cy="202" r="52" stroke="rgba(212,175,55,.34)"/>
+              </g>
+              <g stroke="rgba(242,239,230,.11)" fill="none" stroke-width="1.2">
+                <path d="M0 300 C 80 288, 120 250, 196 250 S 280 268, 340 240 S 452 168, 560 160"/>
+                <path d="M20 80 C 90 96, 150 128, 210 140 S 340 128, 420 104 S 512 66, 560 56"/>
+                <path d="M120 392 C 140 320, 176 286, 232 262"/>
+              </g>
+              <path d="M0 350 C 90 344, 150 330, 210 306 S 318 270, 392 246 S 500 232, 560 236" fill="none" stroke="rgba(140,160,122,.22)" stroke-width="7"/>
+              <path d="M0 350 C 90 344, 150 330, 210 306 S 318 270, 392 246 S 500 232, 560 236" fill="none" stroke="rgba(140,160,122,.4)" stroke-width=".8"/>
+              <path id="routePath" d="M18 330 C 96 312, 140 268, 200 258 S 258 246, 292 202 S 342 144, 428 116 L 542 78" fill="none" stroke="url(#mapGold)" stroke-width="1.6" stroke-linecap="round"/>
+              <g>
+                <circle cx="292" cy="202" r="24" fill="none" stroke="rgba(212,175,55,.5)" stroke-width="1" class="map__marker-ring"/>
+                <circle cx="292" cy="202" r="10" fill="none" stroke="rgba(212,175,55,.45)" stroke-width="1"/>
+                <circle cx="292" cy="202" r="3.4" fill="#d4af37"/>
+                <path d="M292 178v-14M292 226v14M268 202h-14M316 202h14" stroke="rgba(212,175,55,.65)" stroke-width="1"/>
+              </g>
+              <text x="34" y="44">МОСКВА</text>
+              <text x="330" y="286" class="map__label">офис</text>
+              <text x="34" y="376">САДОВОЕ КОЛЬЦО · СХЕМА</text>
+              <text x="404" y="96">ЦЕНТР</text>
+              <g class="map__box"><path d="M14 14h22M14 14v22M546 14h-22M546 14v22M14 378h22M14 378v-22M546 378h-22M546 378v-22"/></g>
+            </svg>
+          </div>
+        </div>
+        <div class="form">
+          <p class="form__title">Заявка на консультацию</p>
+          <p class="form__sub">Ответим в течение рабочего дня. Без навязчивых звонков и рассылок.</p>
+          <form id="leadForm" novalidate>
+            <div class="form__fields">
+              <label class="field"><span>Имя</span><input id="leadName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" required></label>
+              <label class="field"><span>Телефон</span><input id="leadPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" required></label>
+              <label class="field field--full"><span>Задача</span><textarea id="leadTask" name="task" rows="3" placeholder="Например: ООО на ОСНО, нужна отчётность и зарплата на 12 человек"></textarea></label>
+              <label class="check field--full"><input type="checkbox" id="leadAgree" checked><i></i><span>Согласен на обработку персональных данных</span></label>
+              <button class="btn btn--gold field--full" type="submit" id="leadSubmit">Отправить заявку</button>
+              <p class="form__msg" id="leadNote" role="alert" aria-live="polite"></p>
+            </div>
+            <div class="form__success">
+              <p class="form__success-title">Заявка принята</p>
+              <p>Консультант свяжется с вами в течение рабочего дня. Если вопрос срочный — позвоните: <a href="tel:+74959955854">+7 495 995-58-54</a> или напишите на <a href="mailto:info@consult-gp.ru">info@consult-gp.ru</a>.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <a class="logo" href="#top" aria-label="Консалт-групп — в начало страницы">
+        <span class="logo__mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crest"/></svg></span>
+        <span class="logo__text"><b>Консалт-групп</b><i>B2B · Москва</i></span>
+      </a>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#trust">О компании</a>
+        <a href="#process">Процесс</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="footer__up" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Консалт-групп, ООО · Москва</p>
+      <p class="footer__credit">Дизайн и разработка — <a href="https://droogdkpw-commits.github.io/my-portfolio/" target="_blank" rel="noopener noreferrer">DROOG.DIGITAL</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var doc = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  var motion = hasGsap && !reduce;
+  if (motion) { doc.classList.add('motion'); window.gsap.registerPlugin(window.ScrollTrigger); }
+  var nf = new Intl.NumberFormat('ru-RU');
+
+  /* preloader */
+  var pre = document.getElementById('preloader');
+  var preDone = false;
+  function hidePreloader() {
+    if (preDone || !pre) return;
+    preDone = true;
+    pre.classList.add('is-done');
+    setTimeout(function () { if (pre && pre.parentNode) pre.parentNode.removeChild(pre); }, 820);
+  }
+  window.addEventListener('load', function () { setTimeout(hidePreloader, reduce ? 80 : 700); });
+  setTimeout(hidePreloader, 4300);
+
+  /* header state */
+  var header = document.getElementById('header');
+  function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 36); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* burger menu */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  function setMenu(open) {
+    if (!burger || !menu) return;
+    document.body.classList.toggle('menu-open', open);
+    menu.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      setMenu(!menu.classList.contains('is-open'));
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1024) setMenu(false);
+    });
+  }
+
+  /* calculator */
+  var calc = { form: 12000, turnover: 1, staff: 5, extra: 0 };
+  var staffRange = document.getElementById('staff');
+  var staffOut = document.getElementById('staffOut');
+  var staffEcho = document.getElementById('staffEcho');
+  var elTotal = document.getElementById('calcTotal');
+  var baseCost = document.getElementById('baseCost');
+  var staffCost = document.getElementById('staffCost');
+  var extraCost = document.getElementById('extraCost');
+  function money(v) { return nf.format(Math.round(v)) + ' ₽'; }
+  function renderCalc() {
+    var base = calc.form * calc.turnover;
+    var staff = calc.staff * 300;
+    var total = base + staff + calc.extra;
+    if (elTotal) elTotal.textContent = nf.format(Math.round(total));
+    if (baseCost) baseCost.textContent = money(base);
+    if (staffCost) staffCost.textContent = calc.staff ? money(staff) : '—';
+    if (extraCost) extraCost.textContent = calc.extra ? money(calc.extra) : '—';
+    if (staffEcho) staffEcho.textContent = String(calc.staff);
+    if (staffOut) staffOut.textContent = String(calc.staff);
+    if (staffRange) staffRange.style.setProperty('--fill', (calc.staff / 50 * 100) + '%');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (group) {
+    var key = group.getAttribute('data-group');
+    group.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.seg__btn') : null;
+      if (!btn) return;
+      Array.prototype.forEach.call(group.querySelectorAll('.seg__btn'), function (b) {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      calc[key] = parseFloat(btn.getAttribute('data-value'));
+      renderCalc();
+    });
+  });
+  if (staffRange) {
+    staffRange.addEventListener('input', function () {
+      calc.staff = parseInt(staffRange.value, 10) || 0;
+      renderCalc();
+    });
+  }
+  renderCalc();
+
+  /* lead form */
+  var form = document.getElementById('leadForm');
+  var note = document.getElementById('leadNote');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = (document.getElementById('leadName') || {}).value || '';
+      var phone = (document.getElementById('leadPhone') || {}).value || '';
+      var agree = document.getElementById('leadAgree');
+      var digits = phone.replace(/\D/g, '');
+      var msg = '';
+      if (name.trim().length < 2) msg = 'Напишите, пожалуйста, имя — так удобнее начать разговор.';
+      else if (digits.length < 10) msg = 'Проверьте номер телефона: нужно не меньше 10 цифр.';
+      else if (agree && !agree.checked) msg = 'Отметьте согласие на обработку персональных данных.';
+      if (msg) {
+        if (note) note.textContent = msg;
+        return;
+      }
+      if (note) note.textContent = '';
+      form.classList.add('is-sent');
+    });
+  }
+
+  if (!motion) return;
+
+  /* custom cursor (desktop only) */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 1024;
+  var dot = document.getElementById('cursorDot');
+  var ring = document.getElementById('cursorRing');
+  if (fine && dot && ring) {
+    doc.classList.add('cursor-on');
+    var moveDotX = window.gsap.quickSetter(dot, 'x', 'px');
+    var moveDotY = window.gsap.quickSetter(dot, 'y', 'px');
+    var ringX = window.gsap.quickTo(ring, 'x', { duration: 0.5, ease: 'power3' });
+    var ringY = window.gsap.quickTo(ring, 'y', { duration: 0.5, ease: 'power3' });
+    window.addEventListener('pointermove', function (e) {
+      moveDotX(e.clientX); moveDotY(e.clientY);
+      ringX(e.clientX); ringY(e.clientY);
+    }, { passive: true });
+    Array.prototype.forEach.call(document.querySelectorAll('a, button, .card, .quote'), function (el) {
+      el.addEventListener('pointerenter', function () {
+        window.gsap.to(ring, { scale: 1.75, borderColor: 'rgba(212,175,55,.9)', backgroundColor: 'rgba(212,175,55,.08)', duration: 0.35, overwrite: 'auto' });
+        window.gsap.to(dot, { scale: 0.4, duration: 0.35, overwrite: 'auto' });
+      });
+      el.addEventListener('pointerleave', function () {
+        window.gsap.to(ring, { scale: 1, borderColor: 'rgba(212,175,55,.55)', backgroundColor: 'rgba(212,175,55,0)', duration: 0.35, overwrite: 'auto' });
+        window.gsap.to(dot, { scale: 1, duration: 0.35, overwrite: 'auto' });
+      });
+    });
+  }
+
+  /* hero entrance */
+  var tl = window.gsap.timeline({ delay: 0.12, defaults: { ease: 'power3.out' } });
+  tl.from('.header', { y: -26, opacity: 0, duration: 0.9 })
+    .from('.hero__eyebrow', { y: 16, opacity: 0, duration: 0.7 }, '-=0.55')
+    .fromTo('.hero .hw .hwi', { yPercent: 112 }, { yPercent: 0, duration: 1.15, stagger: 0.07, ease: 'power4.out' }, '-=0.45')
+    .from('.hero__lead', { y: 22, opacity: 0, duration: 0.9 }, '-=0.75')
+    .from('.hero__cta > *', { y: 18, opacity: 0, duration: 0.7, stagger: 0.09 }, '-=0.6')
+    .from('.dossier', { y: 34, opacity: 0, duration: 1.05 }, '-=0.9')
+    .from('.dossier__row', { y: 14, opacity: 0, duration: 0.55, stagger: 0.07 }, '-=0.75')
+    .from('.hero__stats .stats__item', { y: 20, opacity: 0, duration: 0.65, stagger: 0.07 }, '-=0.5')
+    .from('.hero__scroll', { opacity: 0, duration: 0.6 }, '-=0.4');
+
+  /* reveals */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (el) {
+    var slow = el.getAttribute('data-reveal') === 'slow';
+    window.gsap.fromTo(el, { y: slow ? 20 : 34, opacity: 0 }, {
+      y: 0, opacity: 1, duration: slow ? 1.5 : 0.95, ease: slow ? 'power2.out' : 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true }
+    });
+  });
+
+  /* signature gold underlines */
+  Array.prototype.forEach.call(document.querySelectorAll('.sig-line'), function (line) {
+    window.gsap.fromTo(line, { scaleX: 0 }, {
+      scaleX: 1, transformOrigin: 'left center', duration: 1.15, ease: 'power3.inOut',
+      scrollTrigger: { trigger: line, start: 'top 94%', once: true }
+    });
+  });
+
+  /* counters */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    if (!target) return;
+    el.textContent = '0';
+    var obj = { v: 0 };
+    window.ScrollTrigger.create({
+      trigger: el, start: 'top 94%', once: true,
+      onEnter: function () {
+        window.gsap.to(obj, {
+          v: target, duration: 1.7, ease: 'power2.out',
+          onUpdate: function () { el.textContent = nf.format(Math.round(obj.v)); }
+        });
+      }
+    });
+  });
+
+  /* parallax */
+  window.gsap.to('.hero__halo', {
+    yPercent: 16, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
+  });
+  window.gsap.to('.hero__grid-lines', {
+    yPercent: 6, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 }
+  });
+  window.gsap.to('.dossier', {
+    y: -36, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+  });
+  window.gsap.to('.map-wrap', {
+    y: -22, ease: 'none',
+    scrollTrigger: { trigger: '#contacts', start: 'top bottom', end: 'bottom top', scrub: 1 }
+  });
+
+  /* map route drawing */
+  var route = document.getElementById('routePath');
+  if (route && route.getTotalLength) {
+    var len = route.getTotalLength();
+    window.gsap.set(route, { strokeDasharray: len, strokeDashoffset: len });
+    window.ScrollTrigger.create({
+      trigger: '#contacts', start: 'top 76%', once: true,
+      onEnter: function () {
+        window.gsap.to(route, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', delay: 0.25 });
+      }
+    });
+  }
+
+  /* vanilla-tilt for service cards */
+  if (window.VanillaTilt && window.matchMedia('(min-width: 1025px)').matches) {
+    window.VanillaTilt.init(document.querySelectorAll('.card--tilt'), {
+      max: 5, speed: 700, scale: 1.012, glare: true, 'max-glare': 0.1, gyroscope: false
+    });
+  }
+})();
+</script>
+</body>
+</html>
