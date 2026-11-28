@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+Sitemap: https://droogdkpw-commits.github.io/demo-sites-3-2026/sitemap.xml
