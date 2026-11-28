@@ -460,12 +460,29 @@ function rd(n){return document.querySelector('input[name="'+n+'"]:checked')}
 function fmt(v){try{return Math.round(v).toLocaleString('ru-RU')}catch(err){return String(Math.round(v))}}
 function getCalc(){var c=rd('carClass'),j=rd('job'),u=rd('urgent'),p=rd('parts');if(!c||!j||!u||!p)return null;var job=parseFloat(j.value),total=Math.round(job*parseFloat(c.value)*parseFloat(u.value)*parseFloat(p.value)/100)*100;return{job:job,jobName:j.getAttribute('data-label'),total:total,className:c.getAttribute('data-label'),urgName:u.getAttribute('data-label'),partName:p.getAttribute('data-label')}}
 function upd(){var s=getCalc();if(s&&calcTotal)calcTotal.textContent=fmt(s.total)+' ₽'}
-document.querySelectorAll('#calcForm input[type=radio]').forEach(function(i){i.addEventListener('change',upd)});upd();
+document.querySelectorAll('#calcForm input[type=radio]').forEach(function(i){if(!document.querySelector('input[name="'+i.name+'"]:checked'))i.checked=true;i.addEventListener('change',upd)});upd();
 if(calcGo)calcGo.addEventListener('click',function(){var s=getCalc();if(s&&fComment&&!fComment.value.trim())fComment.value='Расчёт: '+s.jobName+', класс '+s.className+', срочность '+s.urgName.toLowerCase()+', запчасти: '+s.partName.toLowerCase()+' — предварительно '+fmt(s.total)+' ₽.';var tg=document.getElementById('contacts');if(tg)tg.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});var fn=document.getElementById('fName');if(fn)setTimeout(function(){try{fn.focus({preventScroll:true})}catch(err){fn.focus()}},reduce?40:800)});
 var lead=document.getElementById('leadForm'),formErr=document.getElementById('formErr'),formDone=document.getElementById('formDone'),fName=document.getElementById('fName'),fPhone=document.getElementById('fPhone'),formAgain=document.getElementById('formAgain');
 function bad(i,b){var f=i.closest('.fld');if(f)f.classList.toggle('bad',b)}
 if(lead&&fName&&fPhone){lead.addEventListener('submit',function(e){e.preventDefault();var okN=fName.value.trim().length>=2,okP=fPhone.value.replace(/\D/g,'').length>=10;bad(fName,!okN);bad(fPhone,!okP);if(!okN||!okP){if(formErr)formErr.hidden=false;(okN?fPhone:fName).focus();return}if(formErr)formErr.hidden=true;lead.hidden=true;if(formDone){formDone.hidden=false;try{formDone.focus({preventScroll:true})}catch(err){}}});fName.addEventListener('input',function(){bad(fName,false)});fPhone.addEventListener('input',function(){bad(fPhone,false)})}
 if(formAgain&&lead&&formDone)formAgain.addEventListener('click',function(){formDone.hidden=true;lead.hidden=false;lead.reset();if(formErr)formErr.hidden=true;bad(fName,false);bad(fPhone,false);if(fName)fName.focus()});
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function q(n) { return document.querySelector('input[name="' + n + '"]:checked'); }
+  function upd2() {
+    var c = q('carClass'), j = q('job'), u = q('urgent'), p = q('parts');
+    var el = document.getElementById('calcTotal');
+    if (!c || !j || !u || !p || !el) return;
+    var total = Math.round(parseFloat(j.value) * parseFloat(c.value) * parseFloat(u.value) * parseFloat(p.value) / 100) * 100;
+    el.textContent = Math.round(total).toLocaleString('ru-RU') + ' ₽';
+  }
+  document.querySelectorAll('#calcForm input[type=radio]').forEach(function (r) {
+    if (!document.querySelector('input[name="' + r.name + '"]:checked')) r.checked = true;
+    r.addEventListener('change', upd2);
+  });
+  upd2();
 });
 </script>
 </body>
